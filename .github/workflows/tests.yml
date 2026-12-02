@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Feature artifact tests
+        run: bash tests/feature-artifacts/run-all.sh
+      - name: Version bump tests
+        run: bash tests/version-bump/test-bump-version.sh
+      - name: OpenCode plugin tests
+        run: bash tests/opencode/run-tests.sh
+      - name: Guide site check
+        run: bash scripts/check-guide-site.sh

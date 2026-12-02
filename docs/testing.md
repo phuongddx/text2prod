@@ -22,7 +22,14 @@ Live in `tests/`. Currently:
 - `tests/feature-artifacts/` — static wiring checks that skills use the shared feature-artifacts contract, the delegate brief contract (`test-delegate-brief.sh`); `run-all.sh` runs them.
 - `tests/guide-site/`: the guide site's pre-deploy gate; `test-check-guide-site.sh` exercises `scripts/check-guide-site.sh` on fixtures.
 
-Run plugin tests via the relevant directory's `run-*.sh` or `npm test`.
+Run plugin tests via the relevant directory's `run-*.sh`. CI (`.github/workflows/tests.yml`) runs the offline suites on every PR and on pushes to `main`:
+
+```bash
+bash tests/feature-artifacts/run-all.sh
+bash tests/version-bump/test-bump-version.sh
+bash tests/opencode/run-tests.sh
+bash scripts/check-guide-site.sh
+```
 
 ## Skill behavior evals
 
