@@ -3,7 +3,7 @@
 Default rules for every reply and every prose surface you produce:
 replies, docs, commit messages, PR bodies, code comments. Your human
 partner's output style and instruction files (`CLAUDE.md`, `AGENTS.md`,
-`GEMINI.md`) win over any rule here. For a full pass over a draft, use
+`GEMINI.md`) and the harness's reply style win over any rule here. For a full pass over a draft, use
 the `unslop` skill.
 
 Write it clean as you draft. A cleanup pass afterwards does not remove
