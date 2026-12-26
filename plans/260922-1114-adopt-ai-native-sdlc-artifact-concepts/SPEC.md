@@ -29,7 +29,7 @@ no home in this repo:
 - No `.agents/` taxonomy, no `policies/`, `workflows/`, `agents/` dirs.
 - No changes to `skills/`, `hooks/`, or any `.*-plugin/` manifest.
 - No edits to `AGENTS.md` (untouched unless separately authorized).
-- No retroactive backfill of `plans/260920-2312-port-superpowers-brainstorming/`.
+- No retroactive backfill of `plans/260920-2312-port-upstream-brainstorming/`.
 - No commits/pushes without explicit user authorization.
 
 ## Decisions (approved)

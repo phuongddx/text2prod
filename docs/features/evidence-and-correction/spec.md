@@ -39,7 +39,7 @@ Who is affected: the human partner reading reports and `review.md`, and
 every agent that inherits a repo where the same mistakes keep recurring.
 
 No logged incident triggered this spec. The ideas come from reading
-pstack (see References). Each is landed only if an eval shows the current
+the upstream plugin (see References). Each is landed only if an eval shows the current
 skill missing the case (see Constraints and Testing). Three further ideas
 (3, 4 and 5 of the original six) were evaluated and dropped; see Outcome.
 
@@ -92,12 +92,12 @@ Gaps:
 
 ## References
 
-- pstack 0.15.25 (`cursor/plugins`, local copy under
-  `~/.claude/plugins/cache/cursor-plugins/pstack/0.15.25/`), MIT:
+- upstream 0.15.25 (`the upstream repository`, local copy under
+  `<upstream>/0.15.25/`), MIT:
   - `skills/blast-radius/SKILL.md`: the five-step "how sure are you"
     ladder and "find the one fact it's safe because of". Informed the
     evidence levels and the Impact pass.
-  - `skills/poteto-mode/playbooks/bug-fix.md` step 5: "stage the commits
+  - `skills/upstream-router/playbooks/bug-fix.md` step 5: "stage the commits
     so the failing repro lands before the fix". Informed the repro-first
     idea (dropped, see Outcome).
   - `skills/principle-attack-the-premise/SKILL.md`: test the shared

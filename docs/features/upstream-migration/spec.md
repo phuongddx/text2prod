@@ -1,4 +1,4 @@
-# Spec: pstack migration — principles, router, playbooks, delegate agents
+# Spec: upstream migration — principles, router, playbooks, delegate agents
 
 Status: shipped <!-- draft | approved | shipped | superseded -->
 Date: 2026-10-25
@@ -13,12 +13,12 @@ applies". There is no step list the agent copies and works through, no
 named rule the agent cites when it makes a design or verification call,
 and no delegate wrapper for Codex at all.
 
-pstack (`github.com/cursor/plugins/tree/main/pstack`, v0.15.25, MIT,
-Lauren Tan) solves exactly those three gaps for Cursor: a router skill
-(`poteto-mode`) with 23 playbooks, 24 one-rule principle skills the
-router indexes inline, and two delegate agents (`poteto-agent`,
+An upstream plugin (v0.15.25, MIT; named in the third-party notices of
+`LICENSE`) solves exactly those three gaps for Cursor: a router skill
+(`upstream-router`) with 23 playbooks, 24 one-rule principle skills the
+router indexes inline, and two delegate agents (`upstream-agent`,
 `comment-sicko`). The human partner uses Codex and Claude Code, not
-Cursor, so pstack's value is unreachable: its model routing names Grok
+Cursor, so upstream's value is unreachable: its model routing names Grok
 slugs, its config lives in a Cursor `.mdc` rule, its agents are Cursor
 subagent types, and its scripts need Bun.
 
@@ -27,8 +27,8 @@ Code, the delegate agents those sessions dispatch, and anyone reading
 the resulting diffs and replies.
 
 Cost today: the partner keeps two plugins installed, gets competing
-triggers for the same moment (pstack `tdd` next to Text2Prod
-`test-driven-development`), and loses pstack's playbooks and principles
+triggers for the same moment (upstream `tdd` next to Text2Prod
+`test-driven-development`), and loses upstream's playbooks and principles
 on Codex entirely.
 
 ## Context read
@@ -47,7 +47,7 @@ on Codex entirely.
   bootstrap's current rule set; Codex multi-agent tools (`spawn_agent`,
   `wait_agent`, `agent_type` role files under `~/.codex/agents/`).
 - `agents/zed.md`, `tests/agents/test-agent-static.sh` (uncommitted):
-  an in-flight port of pstack's `poteto-agent`, renamed from `karen` to
+  an in-flight port of upstream's `upstream-agent`, renamed from `karen` to
   `zed`. Committed first on the migration branch (phase 0).
 - `scripts/package-codex-plugin.sh:263-290` and
   `tests/codex/test-package-codex-plugin.sh:178-180`: Codex packaging
@@ -59,11 +59,11 @@ on Codex entirely.
   (`description`, `tags`, `max_turns`, `allowed_tools`) plus
   `graders/*.md` of type `llm` or `tool_used`.
 - `docs/features/delegate-brief-contract/spec.md` (shipped): already
-  took pstack's delegate brief ideas into `subagent-driven-development`.
+  took upstream's delegate brief ideas into `subagent-driven-development`.
   This spec does not touch that skill.
-- pstack sources read in full: `README.md`, `plugin.json`,
-  `skills/poteto-mode/SKILL.md` and `playbooks/*.md`,
-  `agents/poteto-agent.md`, `agents/comment-sicko.md`,
+- upstream sources read in full: `README.md`, `plugin.json`,
+  `skills/upstream-router/SKILL.md` and `playbooks/*.md`,
+  `agents/upstream-agent.md`, `agents/comment-sicko.md`,
   `skills/principle-*/SKILL.md`, `docs/harness/claude-code.md`.
 
 Gaps:
@@ -101,16 +101,17 @@ Gaps:
   only `Plan` and `Default`; no always-on skill mode. Decision: the
   router lives in `using-text2prod`, which the session-start hook
   already injects every session on both harnesses.
-- pstack `docs/harness/claude-code.md`: Cursor→Claude name mapping
+- upstream `docs/harness/claude-code.md`: Cursor→Claude name mapping
   (`Task`→`Agent`, `AskQuestion`→`AskUserQuestion`, non-Claude model
   slugs omitted). Decision: ported text uses Text2Prod's own tool
   vocabulary and never names a model slug.
-- pstack license: MIT, Lauren Tan. Decision: attribution in `LICENSE`
-  (third-party notice) and a one-line credit in each ported file.
+- upstream license: MIT. Decision: attribution in `LICENSE`
+  (third-party notice). Updated 2026-12-26: the one-line credit in each
+  ported file was removed; `LICENSE` is the only place that names upstream.
 
 ## Goals
 
-1. One plugin, one trigger per moment: pstack's principles, router,
+1. One plugin, one trigger per moment: upstream's principles, router,
    playbooks, and delegate agents are available in Text2Prod on Claude
    Code and Codex, and the `spec → plan → review` chain stays the feature
    playbook.
@@ -125,19 +126,19 @@ Gaps:
 
 ## Non-goals
 
-- Merging pstack's overlapping skills (`tdd`, `prove-it-works`,
+- Merging upstream's overlapping skills (`tdd`, `prove-it-works`,
   `interrogate`, `opening-a-pr`, `authoring-a-skill`, `swarm`, `arena`)
   into the existing Text2Prod skills. Each is a later feature with its
   own spec; this spec names them in Design §6 only as follow-ups.
-- Porting net-new pstack skills (`how`, `why`, `teach`, `architect`,
+- Porting net-new upstream skills (`how`, `why`, `teach`, `architect`,
   `blast-radius`, `benchmark-checklist`, `unslop`, `no-comments`,
   `technical-writing`, `reflect`, `correct`, `recall`, `ketchup`,
   `sharpen`, `show-me-your-work`, `figure-it-out`, verification-skill
   create/maintain, `typescript-best-practices`). Playbook steps that
   name one of these point at the Text2Prod equivalent or carry
   `skip: skill not ported yet` until the skill lands.
-- Cursor-only parts: `setup-pstack`, `make-bot-ui`, `benny`, model
-  routing by slug, the `pstack-models.mdc` rule, `poteto-mode/scripts/`
+- Cursor-only parts: the upstream setup command, `make-bot-ui`, `benny`, model
+  routing by slug, the `upstream-models.mdc` rule, `upstream-router/scripts/`
   (Bun, `commander` dependency).
 - Playbooks whose steps depend on unported skills end to end:
   `hillclimb`, `runtime-forensics`, `trace-forensics`, `visual-parity`,
@@ -151,8 +152,8 @@ Gaps:
 
 ## Constraints
 
-- Zero runtime dependencies. Nothing from `poteto-mode/scripts/` ships.
-- One branch, one PR: `feat/pstack-migration`, by the human partner's
+- Zero runtime dependencies. Nothing from `upstream-router/scripts/` ships.
+- One branch, one PR: `feat/upstream-migration`, by the human partner's
   decision on 2026-10-25, overriding the repo's one-problem-per-PR
   default (precedent: PR #11). Phases 0–4 land in order as separate
   commit groups; a phase never bundles another phase's files, so a
@@ -166,12 +167,12 @@ Gaps:
 - Frontmatter per `conventions.md`: `name` equals the directory,
   `description` starts "Use when…" and stays under 500 chars.
 - Ported text uses Text2Prod tool names only. No model slugs, no Cursor
-  tool names, no `/setup-pstack` or `cursor-team-kit` references.
+  tool names, no upstream setup command or `cursor-team-kit` references.
 - The session-start bootstrap is paid every session: `using-text2prod`
   stays a table plus rules; playbook and principle bodies live in files
   the router reads on demand.
-- Attribution: MIT notice for pstack (Lauren Tan, cursor/plugins) in
-  `LICENSE`; one credit line per ported file.
+- Attribution: MIT notice for upstream in `LICENSE`. Updated 2026-12-26:
+  no credit line per ported file.
 - Never edit `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 
 ## Design
@@ -187,7 +188,7 @@ Gaps:
 | 4 | Delegate agents on both harnesses | `agents/comment-sicko.md`, `agents/codex/{zed,comment-sicko}.toml`, `references/codex-tools.md`, packaging archive list, `tests/agents/` | 0, 1, 3 |
 
 `writing-plans` produces one `plan.md` with one section per phase; the
-sections run in order on `feat/pstack-migration`, the branch ships as
+sections run in order on `feat/upstream-migration`, the branch ships as
 one PR, and `review.md` records
 each phase's decisions. Phase 0 needs no plan section: it is the
 existing uncommitted work, committed and reviewed as is.
@@ -225,16 +226,16 @@ dispatching a subagent.`
 
 Body: a credit line, then the index as a table grouped core /
 architecture / verification / delegation / meta, one row per principle:
-name, when it applies (pstack's trigger sentence), the one-line rule,
+name, when it applies (upstream's trigger sentence), the one-line rule,
 and the reference path. Then the citation rule:
 
 > In your reply, name each principle that changed a decision and the
 > specific choice it changed. Cite only principles whose reference file
 > you read this session.
 
-Each `references/<name>.md` keeps pstack's rule, **Why**, and sub-rules.
+Each `references/<name>.md` keeps upstream's rule, **Why**, and sub-rules.
 Cross-references become reference paths. Cursor-only phrases are
-removed. Names are pstack's kebab-case names without the `principle-`
+removed. Names are upstream's kebab-case names without the `principle-`
 prefix (`laziness-protocol`, `prove-it-works`,
 `sequence-verifiable-units`, …).
 
@@ -242,7 +243,7 @@ prefix (`laziness-protocol`, `prove-it-works`,
 design, debugging, delegation, or verification decision, read
 `principles/SKILL.md` and apply its citation rule.
 
-`LICENSE` gets a "Third-party notices" section with pstack's MIT text.
+`LICENSE` gets a "Third-party notices" section with upstream's MIT text.
 
 ### 4. Phase 3: router and playbooks
 
@@ -279,12 +280,12 @@ skills:
 | multi-phase-plan | work spanning phases or stacked PRs | `writing-plans` with one section per phase, one PR each |
 | opening-a-pr | end of every other playbook | `finishing-a-development-branch` |
 
-Each playbook file is pstack's playbook rewritten for Text2Prod: steps
+Each playbook file is upstream's playbook rewritten for Text2Prod: steps
 that name an unported skill (`how`, `architect`, `interrogate`) name the
 Text2Prod equivalent, or carry `skip: skill not ported yet` with the
-pstack name so a later feature can edit the step in place.
+upstream name so a later feature can edit the step in place.
 
-The **Autonomy** rules from `poteto-mode` move into the router under
+The **Autonomy** rules from `upstream-router` move into the router under
 "Autonomy": proceed on reversible work; always pause for force-push to
 shared branches, deploys, data deletion, customer messages; "don't
 stop" / "going to bed" means keep going; a candid "no" is an acceptable
@@ -305,7 +306,7 @@ the reply.
 
 ### 5. Phase 4: delegate agents on both harnesses
 
-- `agents/comment-sicko.md`: Claude Code port of pstack's reviewer.
+- `agents/comment-sicko.md`: Claude Code port of upstream's reviewer.
   Frontmatter per `tests/agents/test-agent-static.sh`; body keeps the
   keep-list and the `MUST KILL` marker; reads diffs only, never writes
   code. Credit line included.

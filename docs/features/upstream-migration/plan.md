@@ -1,8 +1,8 @@
-# pstack migration Implementation Plan
+# upstream migration Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use text2prod:subagent-driven-development (recommended) or text2prod:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Bring pstack's principles, router, playbooks, and delegate agents into Text2Prod for Claude Code and Codex, in five phases on one branch and one PR, each phase gated by an eval run before and after the change; spec Testing → Outcome records which gates moved.
+**Goal:** Bring upstream's principles, router, playbooks, and delegate agents into Text2Prod for Claude Code and Codex, in five phases on one branch and one PR, each phase gated by an eval run before and after the change; spec Testing → Outcome records which gates moved.
 
 **Architecture:** Phase 0 commits the existing `zed` agent. Phase 1 lets Codex packaging generate `openai.yaml` for skills with no prior seed. Phase 2 adds one `principles` skill (index + 24 references). Phase 3 turns `using-text2prod` into a playbook router with 13 playbook files and an Autonomy section. Phase 4 adds `comment-sicko`, Codex TOML roles for both agents, an install step, and ships `agents/` in the Codex archive.
 
@@ -10,7 +10,7 @@
 
 **Spec:** `spec.md` (same folder). Read it first; Task 8 amends it.
 
-**Delivery:** one branch, `feat/pstack-migration` (already holds the spec and this plan), one PR opened after Task 18. Phases run in order on that branch, each as its own group of commits:
+**Delivery:** one branch, `feat/upstream-migration` (already holds the spec and this plan), one PR opened after Task 18. Phases run in order on that branch, each as its own group of commits:
 
 | Phase | Tasks | Commits carry |
 | --- | --- | --- |
@@ -24,14 +24,14 @@ Work in the main checkout, not a new worktree: phase 0's files are untracked and
 
 ## Global Constraints
 
-- Zero runtime dependencies (`CONTRIBUTING.md`). Nothing from pstack's `poteto-mode/scripts/` is copied.
+- Zero runtime dependencies (`CONTRIBUTING.md`). Nothing from upstream's `upstream-router/scripts/` is copied.
 - One branch, one PR, by the human partner's decision (spec, Constraints). A phase's commits never touch another phase's files, so the PR reads phase by phase. Each eval's baseline run happens on the branch before that phase's change, not against `main`.
 - Skill content edits go through `writing-skills`; each phase's eval runs on the unedited plugin first. If the behavior grader already passes at baseline, the content edit is dropped and the drop is recorded in `review.md`; structural files a later phase depends on still ship.
 - Eval run command: `claude plugin eval . --eval-dir plugin-evals --case <name> --allow-tools Write Edit Bash`. Results land in `plugin-evals/results/<timestamp>/` (gitignored); copy per-grader pass/fail lines into the PR body. The eval sandbox blocks `git`, so prompts never require git.
 - Frontmatter: `name` equals the directory; `description` starts "Use when" and is under 500 characters.
 - Ported text uses Text2Prod vocabulary only. Forbidden tokens (the static test enforces them in playbooks): `grok`, `gpt-`, `-xhigh`, `cursor`, `setup-pstack`, `deslop`, `control-ui`, `control-cli`, `AskQuestion`, `generalPurpose`, `watch-pr`, `origin pr`, `Graphite`, `/loop`, `poteto`.
 - Skill references inside playbooks and references use the form `` the `name` skill `` (backticked name, then the word skill); principle references use `` `references/<name>.md` `` from inside the principles skill and `` `principles/references/<name>.md` `` elsewhere.
-- Credit line, last line of every ported file: `_Adapted from pstack's \`<source>\` by Lauren Tan (MIT, https://github.com/cursor/plugins)._`
+- Credit line, last line of every ported file: `_Adapted from upstream's \`<source>\` (MIT)._`
 - Never edit `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
 - Shell: `#!/usr/bin/env bash`, `set -euo pipefail`, `shfmt -i 2`; lint with `scripts/lint-shell.sh <files>` before committing a script.
 - Commits: imperative subject, one concern, trailer `Co-Authored-By: Claude <noreply@anthropic.com>`.
@@ -52,7 +52,7 @@ Work in the main checkout, not a new worktree: phase 0's files are untracked and
 | `LICENSE` | 2 | Modify: third-party notice. |
 | `tests/claude-code/test-principles-index.sh` | 2 | Create: index ↔ references wiring. |
 | `plugin-evals/principle-cited-on-decision/` | 2 | Create: prompt + 3 graders. |
-| `docs/features/pstack-migration/spec.md` §4, Testing | 3 | Modify: delegate rule; eval list. |
+| `docs/features/upstream-migration/spec.md` §4, Testing | 3 | Modify: delegate rule; eval list. |
 | `skills/using-text2prod/playbooks/<name>.md` (13) | 3 | Create: rewritten playbooks. |
 | `skills/using-text2prod/references/codex-tools.md` | 3, 4 | Modify: `update_plan` note (3); Delegate roles install (4). |
 | `tests/claude-code/test-playbooks.sh` | 3 | Create: table-driven wiring + forbidden tokens. |
@@ -65,9 +65,9 @@ Work in the main checkout, not a new worktree: phase 0's files are untracked and
 
 ### Skill mapping used by every port task
 
-When ported text names a pstack skill, replace it as follows. A row marked *drop* means delete the clause.
+When ported text names a upstream skill, replace it as follows. A row marked *drop* means delete the clause.
 
-| pstack | Text2Prod replacement |
+| upstream | Text2Prod replacement |
 | --- | --- |
 | `how` skill | "read the affected code and its docs; cite file paths" |
 | `why` skill | "read `git log`/`git blame` and linked issues for the history" |
@@ -81,8 +81,8 @@ When ported text names a pstack skill, replace it as follows. A row marked *drop
 | `unslop`, `technical-writing`, `/deslop`, `no-comments`, `create-skill` | *drop* (phase 3 opening-a-pr names `comment-sicko` instead of `no-comments`) |
 | `control-ui`, `control-cli` | "the surface the user uses (browser, CLI, simulator)" |
 | `/loop` | "re-check when the harness wakes you; otherwise re-run on request" |
-| `poteto-agent` / `subagent_type: "poteto-agent"` | `zed` |
-| `/setup-pstack`, model slugs, "reasoning level and fast or standard speed" | *drop* |
+| `upstream-agent` / `subagent_type: "upstream-agent"` | `zed` |
+| the upstream setup command, model slugs, "reasoning level and fast or standard speed" | *drop* |
 | `**principle-foo** skill` | `` `principles/references/foo.md` `` (inside the principles skill: `` `references/foo.md` ``) |
 | Prototype playbook | "the `brainstorming` skill's spike path" |
 | Opening a PR | `` `playbooks/opening-a-pr.md` `` |
@@ -110,10 +110,10 @@ Expected: `agent static test: all checks passed`
 Run: `scripts/lint-shell.sh tests/agents/test-agent-static.sh`
 Expected: no findings.
 
-- [ ] **Step 3: Commit only phase-0 files on `feat/pstack-migration`**
+- [ ] **Step 3: Commit only phase-0 files on `feat/upstream-migration`**
 
 ```bash
-git branch --show-current   # feat/pstack-migration
+git branch --show-current   # feat/upstream-migration
 git add agents/zed.md tests/agents/test-agent-static.sh ARCHITECTURE.md
 git status --short   # skills-lock.json must still show as untracked, nothing else staged
 git commit -m "Add zed delegate agent for Claude Code workflows
@@ -321,7 +321,7 @@ In `docs/testing.md`, change the `tests/codex/` bullet to:
 - [ ] **Step 6: Commit**
 
 ```bash
-git add scripts/package-codex-plugin.sh docs/testing.md docs/features/pstack-migration/plan.md
+git add scripts/package-codex-plugin.sh docs/testing.md docs/features/upstream-migration/plan.md
 git commit -m "Generate Codex skill metadata when the seed package lacks it
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
@@ -466,9 +466,9 @@ fi
 check "frontmatter name" "$SKILL" "name: principles"
 check "description starts with Use when" "$SKILL" "description: Use when"
 check "citation rule present" "$SKILL" "Cite only principles whose reference file you read this session"
-check "credit line present" "$SKILL" "Adapted from pstack"
+check "credit line present" "$SKILL" "Adapted from upstream"
 check "bootstrap points at the index" "$BOOTSTRAP" "principles/SKILL.md"
-check "LICENSE carries the pstack notice" "$REPO_ROOT/LICENSE" "pstack"
+check "LICENSE carries the upstream notice" "$REPO_ROOT/LICENSE" "upstream"
 
 linked="$(grep -oE '\]\(references/[a-z-]+\.md\)' "$SKILL" | sed -E 's/\]\(references\/([a-z-]+)\.md\)/\1/' | sort -u)"
 linked_count="$(printf '%s\n' "$linked" | grep -c . || true)"
@@ -490,7 +490,7 @@ while IFS= read -r name; do
     continue
   fi
   check "references/$name.md has a Why" "$f" "**Why:**"
-  check "references/$name.md has the credit line" "$f" "Adapted from pstack"
+  check "references/$name.md has the credit line" "$f" "Adapted from upstream"
   check_absent "references/$name.md has no frontmatter" "$f" "disable-model-invocation"
 done <<<"$linked"
 
@@ -507,7 +507,7 @@ done
 forbidden='grok|gpt-|-xhigh|[Cc]ursor|setup-pstack|deslop|control-ui|control-cli|AskQuestion|generalPurpose|watch-pr|origin pr|Graphite|/loop|poteto|\*\*principle-'
 for f in "$SKILL" "$REFS"/*.md; do
   rel="${f#"$REPO_ROOT"/}"
-  if hits="$(grep -nE "$forbidden" "$f" | grep -v 'Adapted from pstack')" && [[ -n "$hits" ]]; then
+  if hits="$(grep -nE "$forbidden" "$f" | grep -v 'Adapted from upstream')" && [[ -n "$hits" ]]; then
     echo "  [FAIL] $rel has no forbidden tokens"
     printf '%s\n' "$hits" | sed 's/^/    /'
     FAILURES=$((FAILURES + 1))
@@ -546,15 +546,15 @@ Co-Authored-By: Claude <noreply@anthropic.com>"
 - Create: `skills/principles/references/*.md` (24 files)
 
 **Interfaces:**
-- Consumes: pstack checkout at `/Users/ddphuong/Projects/plugins/pstack` (the executor may set `PSTACK` to another path). Source files: `skills/principle-<name>/SKILL.md`.
+- Consumes: upstream checkout at `/path/to/upstream` (the executor may set `UPSTREAM` to another path). Source files: `skills/principle-<name>/SKILL.md`.
 - Produces: `references/<name>.md` for each of: `attack-the-premise`, `boundary-discipline`, `build-the-lever`, `encode-lessons-in-structure`, `exhaust-the-design-space`, `experience-first`, `explain-the-number`, `fix-root-causes`, `foundational-thinking`, `guard-the-context-window`, `laziness-protocol`, `make-operations-idempotent`, `migrate-callers-then-delete-legacy-apis`, `minimize-reader-load`, `model-the-domain`, `never-block-on-the-human`, `outcome-oriented-execution`, `prove-it-works`, `redesign-from-first-principles`, `separate-before-serializing-shared-state`, `sequence-verifiable-units`, `subtract-before-you-add`, `test-behavior-not-implementation`, `type-system-discipline`.
 
 - [ ] **Step 1: Run the port script**
 
 ```bash
-PSTACK="${PSTACK:-/Users/ddphuong/Projects/plugins/pstack}"
+UPSTREAM="${UPSTREAM:-/path/to/upstream}"
 mkdir -p skills/principles/references
-for src in "$PSTACK"/skills/principle-*/SKILL.md; do
+for src in "$UPSTREAM"/skills/principle-*/SKILL.md; do
   dir="$(basename "$(dirname "$src")")"
   name="${dir#principle-}"
   out="skills/principles/references/$name.md"
@@ -562,7 +562,7 @@ for src in "$PSTACK"/skills/principle-*/SKILL.md; do
   awk 'f { print } /^---$/ { n++; if (n == 2) f = 1 }' "$src" |
     sed -E 's/\*\*principle-([a-z-]+)\*\* skill/`references\/\1.md`/g; s/the \*\*principle-([a-z-]+)\*\* principle skill/`references\/\1.md`/g; s/\*\*([a-z-]+)\*\* principle skill/`references\/\1.md`/g' |
     sed -E '1{/^$/d}' >"$out"
-  printf '\n_Adapted from pstack'"'"'s `%s` by Lauren Tan (MIT, https://github.com/cursor/plugins)._\n' "$dir" >>"$out"
+  printf '\n_Adapted from upstream'"'"'s `%s` (MIT)._\n' "$dir" >>"$out"
 done
 ls skills/principles/references | wc -l   # 24
 ```
@@ -606,7 +606,7 @@ Expected: still `[FAIL] skills/principles/SKILL.md exists`. (The reference files
 
 ```bash
 git add skills/principles/references
-git commit -m "Port pstack's 24 principles as principles skill references
+git commit -m "Port upstream's 24 principles as principles skill references
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -689,7 +689,7 @@ In your reply, name each principle that changed a decision and the specific choi
 | --- | --- | --- | --- |
 | **Encode Lessons in Structure** | Writing the same instruction a second time | Encode the rule as a lint, metadata flag, runtime check, or script instead of more text | [`encode-lessons-in-structure`](references/encode-lessons-in-structure.md) |
 
-_Adapted from pstack's `poteto-mode` principles index and `principle-*` skills by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `upstream-router` principles index and `principle-*` skills (MIT)._
 ````
 
 - [ ] **Step 2: Append the third-party notice to `LICENSE`**
@@ -701,8 +701,8 @@ _Adapted from pstack's `poteto-mode` principles index and `principle-*` skills b
 Third-party notices
 
 Portions of skills/principles/, skills/using-text2prod/playbooks/, and agents/
-are adapted from pstack (https://github.com/cursor/plugins/tree/main/pstack),
-Copyright (c) 2026 Lauren Tan, licensed under the MIT License:
+are adapted from <upstream name and URL, as in LICENSE>,
+Copyright (c) <year> <upstream author>, licensed under the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -750,7 +750,7 @@ Expected: `All Codex package archive tests passed`, with `Generated OpenAI metad
 
 ```bash
 git add skills/principles/SKILL.md LICENSE skills/using-text2prod/SKILL.md
-git commit -m "Add principles skill: index, citation rule, pstack notice
+git commit -m "Add principles skill: index, citation rule, upstream notice
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
 ```
@@ -764,7 +764,7 @@ Save for the PR body (Phase 2 section): Task 4 Step 3 baseline lines and Step 5 
 ### Task 8: Amend the spec: delegate rule and eval placement
 
 **Files:**
-- Modify: `docs/features/pstack-migration/spec.md` (Design §4 and §5, Testing)
+- Modify: `docs/features/upstream-migration/spec.md` (Design §4 and §5, Testing)
 
 **Interfaces:**
 - Consumes: nothing.
@@ -772,7 +772,7 @@ Save for the PR body (Phase 2 section): Task 4 Step 3 baseline lines and Step 5 
 
 - [ ] **Step 1: Read the current spec**
 
-Run: `Read docs/features/pstack-migration/spec.md` (it changed on disk when Status was set).
+Run: `Read docs/features/upstream-migration/spec.md` (it changed on disk when Status was set).
 
 - [ ] **Step 2: Add the delegate rule to Design §4**
 
@@ -813,7 +813,7 @@ Replace the Phase 3 and Phase 4 eval bullets with:
 - [ ] **Step 4: Commit**
 
 ```bash
-git add docs/features/pstack-migration/spec.md
+git add docs/features/upstream-migration/spec.md
 git commit -m "Spec: router owns the delegate rule; evals per phase
 
 Co-Authored-By: Claude <noreply@anthropic.com>"
@@ -1001,7 +1001,7 @@ while IFS= read -r name; do
     FAILURES=$((FAILURES + 1))
   fi
   check "playbooks/$name.md has a Reply contract" "$f" "**Reply:**"
-  check "playbooks/$name.md has the credit line" "$f" "Adapted from pstack"
+  check "playbooks/$name.md has the credit line" "$f" "Adapted from upstream"
 
   while IFS= read -r line || [[ -n "$line" ]]; do
     [[ -n "$line" ]] || continue
@@ -1034,7 +1034,7 @@ while IFS= read -r name; do
     fi
   done
 
-  if hits="$(grep -nE "$forbidden" "$f" | grep -v 'Adapted from pstack')" && [[ -n "$hits" ]]; then
+  if hits="$(grep -nE "$forbidden" "$f" | grep -v 'Adapted from upstream')" && [[ -n "$hits" ]]; then
     echo "  [FAIL] playbooks/$name.md has no forbidden tokens"
     printf '%s\n' "$hits" | sed 's/^/    /'
     FAILURES=$((FAILURES + 1))
@@ -1149,7 +1149,7 @@ No PR and no edits. If the investigation precedes a code change, hand back to th
 
 **Reply:** the investigation output. For "are we sure?" answers, give your real judgment with reasons; push back if the premise is wrong (see Autonomy in `SKILL.md`).
 
-_Adapted from pstack's `playbooks/investigation.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/investigation.md` (MIT)._
 ```
 
 - [ ] **Step 2: Write `bug-fix.md`**
@@ -1170,7 +1170,7 @@ Be scientific. Every shipped line traces to runtime evidence. A belt-and-suspend
 
 **Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
 
-_Adapted from pstack's `playbooks/bug-fix.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/bug-fix.md` (MIT)._
 ```
 
 - [ ] **Step 3: Write `feature.md`**
@@ -1198,7 +1198,7 @@ Code-coupled work (one feature, one migration) goes to a single owner with the c
 
 **Reply:** what you built, what you chose and why, the throughput checkpoint, open decisions. Tables for design alternatives.
 
-_Adapted from pstack's `playbooks/feature.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/feature.md` (MIT)._
 ```
 
 - [ ] **Step 4: Write `refactoring.md`**
@@ -1219,7 +1219,7 @@ _Adapted from pstack's `playbooks/feature.md` by Lauren Tan (MIT, https://github
 
 **Reply:** the structure that changed, the pin you held it against, the equivalence proof, the reader-load delta, what shipped and what got reverted. No new behavior.
 
-_Adapted from pstack's `playbooks/refactoring.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/refactoring.md` (MIT)._
 ```
 
 - [ ] **Step 5: Run the test**
@@ -1268,7 +1268,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>"
 
 **Reply:** baseline number, post-fix number, delta, artifact path.
 
-_Adapted from pstack's `playbooks/perf-issue.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/perf-issue.md` (MIT)._
 ```
 
 - [ ] **Step 2: Write `prototype.md`**
@@ -1290,7 +1290,7 @@ The one playbook where "smallest change" and the verification bar invert: speed 
 
 **Reply:** the variants explored, the evidence (screenshots or observed output), trade-offs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.
 
-_Adapted from pstack's `playbooks/prototype.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/prototype.md` (MIT)._
 ```
 
 - [ ] **Step 3: Write `multi-phase-plan.md`**
@@ -1309,7 +1309,7 @@ _Adapted from pstack's `playbooks/prototype.md` by Lauren Tan (MIT, https://gith
 
 **Reply:** the plan path, the phase list with dependencies, and the open calls that need the human partner.
 
-_Adapted from pstack's `playbooks/multi-phase-plan.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/multi-phase-plan.md` (MIT)._
 ```
 
 - [ ] **Step 4: Write `opening-a-pr.md`**
@@ -1350,7 +1350,7 @@ Attach screenshots or recordings when they prove a claim. Long logs, lane recita
 
 **Reply:** the PR URL, its title, and the Verification bullets.
 
-_Adapted from pstack's `playbooks/opening-a-pr.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/opening-a-pr.md` (MIT)._
 ```
 
 - [ ] **Step 5: Run the test**
@@ -1397,7 +1397,7 @@ Babysitting starts when the user asks for it, normally once a phase or a whole s
 
 **Reply:** the mode, the frontier PR and its state, what you fixed, what you are waiting on, and the one blocker (if any) that needs the owner.
 
-_Adapted from pstack's `playbooks/babysit.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/babysit.md` (MIT)._
 ```
 
 - [ ] **Step 2: Write `shipping.md`**
@@ -1418,7 +1418,7 @@ Record each verdict and merge as a decision row in `docs/features/<slug>/review.
 
 **Reply:** the verified run and its ceiling, each PR's verdict and who produced it, what landed and how you confirmed it, and what the next gap needs.
 
-_Adapted from pstack's `playbooks/shipping.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/shipping.md` (MIT)._
 ```
 
 - [ ] **Step 3: Run the test**
@@ -1460,7 +1460,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>"
 
 **Reply:** the exit condition, iterations run, what landed, what was discarded, final predicate state.
 
-_Adapted from pstack's `playbooks/autonomous-run.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/autonomous-run.md` (MIT)._
 ```
 
 - [ ] **Step 2: Write `session-pickup.md`**
@@ -1478,7 +1478,7 @@ _Adapted from pstack's `playbooks/autonomous-run.md` by Lauren Tan (MIT, https:/
 
 **Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, and the outcome.
 
-_Adapted from pstack's `playbooks/session-pickup.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/session-pickup.md` (MIT)._
 ```
 
 - [ ] **Step 3: Write `pause-safely.md`**
@@ -1495,7 +1495,7 @@ _Adapted from pstack's `playbooks/session-pickup.md` by Lauren Tan (MIT, https:/
 
 **Reply:** where you are in the loop, what is on disk versus still in your head (paths, no diff dumps), the commits you made and whether the tree is clean, and the first action on resume. This is a pause, not a final report.
 
-_Adapted from pstack's `playbooks/pause-safely.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `playbooks/pause-safely.md` (MIT)._
 ```
 
 - [ ] **Step 4: Run the static tests**
@@ -1647,7 +1647,7 @@ for role in "${roles[@]}"; do
     pass "no Claude-only paths in a Codex role"
   fi
 
-  if tail -1 "$role" | grep -q 'Adapted from pstack'; then
+  if tail -1 "$role" | grep -q 'Adapted from upstream'; then
     pass "credit line present"
   else
     fail "credit line missing"
@@ -1723,7 +1723,7 @@ A long justification without a proven keep-list exception is a confession. Kill 
 
 Every flag names code inside the scope and tells the truth. I invent nothing. I touch comments and identify refactor targets. I never write application code and I never edit files; my output is the list of kills and `MUST KILL` marks for the parent to apply.
 
-_Adapted from pstack's `agents/comment-sicko.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
+_Adapted from upstream's `agents/comment-sicko.md` (MIT)._
 ```
 
 - [ ] **Step 2: Write `agents/codex/zed.toml`**
@@ -1738,7 +1738,7 @@ Before writing code, read in full and follow `test-driven-development/SKILL.md` 
 
 Skip `using-text2prod`; its SUBAGENT-STOP applies to you. Do not spawn subagents. Review is your parent's job.
 """
-# Adapted from pstack's agents/poteto-agent.md by Lauren Tan (MIT, https://github.com/cursor/plugins).
+# Adapted from upstream's agents/upstream-agent.md (MIT).
 ```
 
 - [ ] **Step 3: Write `agents/codex/comment-sicko.toml`**
@@ -1771,7 +1771,7 @@ A long justification without a proven keep-list exception is a confession. Kill 
 
 Every flag names code inside the scope and tells the truth. I invent nothing. I touch comments and identify refactor targets. I never write application code and I never edit files; my output is the list of kills and `MUST KILL` marks for the parent to apply.
 """
-# Adapted from pstack's agents/comment-sicko.md by Lauren Tan (MIT, https://github.com/cursor/plugins).
+# Adapted from upstream's agents/comment-sicko.md (MIT).
 ```
 
 - [ ] **Step 4: Run the static test**
@@ -1908,7 +1908,7 @@ Save for the PR body (Phase 4 section): Task 15 Step 3 baseline and Step 6 lines
 Run: `bash tests/agents/test-agent-static.sh && bash tests/codex/test-package-codex-plugin.sh && bash tests/claude-code/test-principles-index.sh && bash tests/claude-code/test-playbooks.sh && bash tests/feature-artifacts/run-all.sh && scripts/bump-version.sh --check`
 Expected: every suite passes.
 
-- [ ] **Step 2: Open one PR from `feat/pstack-migration` to `main`**
+- [ ] **Step 2: Open one PR from `feat/upstream-migration` to `main`**
 
 Use `` the `finishing-a-development-branch` skill ``. The body follows `.github/PULL_REQUEST_TEMPLATE.md`, and its Verification section has one subsection per phase (0-4) holding the lines saved at the end of each phase. State in Scope that this PR carries five phases as one by the human partner's decision (spec, Constraints) and that the commits are grouped by phase in order.
 
