@@ -1,37 +1,65 @@
+<div align="center">
+
+<img src="assets/text2prod-small.svg" alt="" width="96">
+
 # Text2Prod
 
-Text2Prod has no runtime dependencies and installs into Claude Code, Codex, and OpenCode. It gives a coding agent 19 product skills, the `zed-mode` router, and a delivery workflow that leaves evidence in your repository.
+**A real way of working for your coding agent. Ship with proof.**
 
-[Get started](docs/get-started.md) · [Visual guide](https://phuongddx.github.io/text2prod/) · [Architecture](ARCHITECTURE.md)
+[![Version](https://img.shields.io/badge/version-0.0.11-F2994A)](https://github.com/phuongddx/text2prod/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4CC38A)](LICENSE)
+[![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-4CC38A)](package.json)
+[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-6EA8FE)](#install)
 
-Text2Prod implements the [AI-native SDLC](https://claude.com/blog/the-ai-native-sdlc-playbook). The agent writes the design, plan, implementation, and review record. You approve the decisions that matter.
+[Get started](docs/get-started.md) · [Visual guide](https://phuongddx.github.io/text2prod/) · [Architecture](ARCHITECTURE.md) · [Install](#install)
 
 <a href="docs/media/text2prod-intro.mp4">
-  <img alt="Watch the 80-second introduction to Text2Prod, zed-mode, and playbooks" src="assets/intro-video-poster.jpg" width="720">
+  <img alt="Watch the one-minute introduction to Text2Prod" src="assets/intro-video-poster.jpg" width="720">
 </a>
 
-Watch the [80-second introduction](docs/media/text2prod-intro.mp4). Music and ambience [credits](docs/media/CREDITS.md).
+▶ [Watch the one-minute introduction](docs/media/text2prod-intro.mp4) · [video credits](docs/media/CREDITS.md)
+
+</div>
+
+---
+
+Your coding agent says "done". Did it plan? Did it test? Can you prove it?
+
+Text2Prod gives the agent **19 product skills**, the **`zed-mode` router**, **26 playbooks** and **24 principles**. It follows the [AI-native SDLC](https://claude.com/blog/the-ai-native-sdlc-playbook): the agent writes the design, the plan, the code and the review record, and you approve the decisions that matter. Everything it does leaves evidence in your repository.
+
+| | |
+| --- | --- |
+| 🧭 **Routes every request** | `zed-mode` checks for a matching skill and playbook before the agent answers. |
+| 📝 **Writes it down** | Feature work leaves `spec.md`, `plan.md` and `review.md` in `docs/features/<slug>/`. |
+| 🧪 **Tests first** | The agent must show test output or another direct check before it says a task is done. |
+| ✋ **Keeps you in charge** | You approve the spec before planning starts and the merge at the end. |
 
 ## How it works
 
 <img alt="Text2Prod workflow: your goal goes to zed-mode, which picks a playbook and skills. Skills write spec.md; after you approve it, plan.md drives test-driven implementation. Code review findings and the verdict are recorded in review.md, you approve the merge, and production findings become the next request." src="assets/how-it-works-light.png">
 
+```text
+request ─▶ zed-mode ─▶ spec.md ─▶ plan.md ─▶ code, test first ─▶ review.md ─▶ merge
+                       (you approve)                                       (you approve)
+```
+
+1. **Route.** Your request reaches `zed-mode`. It checks for a matching skill before it responds.
+2. **Plan the steps.** The playbook copies its steps into the agent's task list. Each step names the skill that owns it.
+3. **Build test first.** Implementation is test driven, with a direct check before any "done".
+4. **Leave a record.** Feature-sized work writes its artifacts in `docs/features/<slug>/`. Smaller bounded changes skip `plan.md` and go straight to test-driven implementation. Production findings can start a new spec.
+
 The diagram source is [`assets/how-it-works.drawio`](assets/how-it-works.drawio). Open it in [draw.io](https://www.drawio.com/) to edit it, then export the light PNG.
 
-The loop has four stages.
-
-1. Your request reaches `zed-mode`. It checks for a matching skill before it responds.
-2. The playbook copies its steps into the agent's task list. Each step names the skill that owns it.
-3. Implementation is test driven. The agent must show test output or another direct check before it says a task is done.
-4. Feature-sized work writes durable artifacts in `docs/features/<slug>/`. You approve the written spec before planning starts and the merge at the end. `review.md` records the code review findings and verdict. Smaller bounded changes skip `plan.md` and go straight to test-driven implementation. Production findings can start a new spec.
-
-The bootstrap reaches the agent differently in each application.
+<details>
+<summary>How <code>zed-mode</code> loads in each application</summary>
 
 | Application | How `zed-mode` loads |
 | --- | --- |
 | Claude Code | `hooks/hooks.json` injects it on session start, `/clear`, and compaction. |
 | OpenCode | The plugin injects it through a context hook on each model call. |
 | Codex | Codex discovers the skills natively, and the agent loads `zed-mode` by its description. |
+
+</details>
 
 ## Install
 
@@ -81,7 +109,9 @@ Or add the plugin to the `plugins` array:
 
 See the [OpenCode guide](docs/README.opencode.md) for details.
 
-### Update
+<details>
+<summary><b>Update</b></summary>
+
 
 Claude Code:
 
@@ -104,6 +134,8 @@ opencode plugin update
 
 A new release arrives only when the plugin version changes.
 
+</details>
+
 ## When to use it
 
 Name a playbook when its steps matter. Give the agent a goal, the first check to run, and a done condition that can fail.
@@ -116,6 +148,18 @@ Name a playbook when its steps matter. Give the agent a goal, the first check to
 | A diagnosis | `Use the investigation playbook. Read the incident thread and identify the root cause. Do not edit code yet.` |
 
 The [getting-started guide](docs/get-started.md) walks through a first feature, the files Text2Prod writes, and the prompts for every workflow.
+
+### All 26 playbooks
+
+| Area | Playbooks |
+| --- | --- |
+| Everyday work | `feature` · `bug-fix` · `refactoring` · `investigation` |
+| Risky changes | `dependency-upgrade` · `incident` · `data-migration` · `perf-issue` · `prototype` |
+| Big or long work | `multi-phase-plan` · `orchestrate` · `autonomous-run` · `autopilot-full` · `autopilot-stack` |
+| Pull requests and shipping | `opening-a-pr` · `babysit` · `shipping` · `worktree-cleanup` |
+| Hand-offs | `session-pickup` · `pause-safely` |
+| Diagnosis | `runtime-forensics` · `trace-forensics` · `visual-parity` |
+| Skills and metrics | `authoring-a-skill` · `eval` · `hillclimb` |
 
 ## A real case
 
