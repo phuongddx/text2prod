@@ -6,7 +6,7 @@
 
 **A real way of working for your coding agent. Ship with proof.**
 
-[![Version](https://img.shields.io/badge/version-0.0.11-F2994A)](https://github.com/phuongddx/text2prod/releases)
+[![Version](https://img.shields.io/github/v/release/phuongddx/text2prod?color=F2994A&label=release)](https://github.com/phuongddx/text2prod/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4CC38A)](LICENSE)
 [![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-4CC38A)](package.json)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-6EA8FE)](#install)
