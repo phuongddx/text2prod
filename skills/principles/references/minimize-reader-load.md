@@ -14,5 +14,3 @@ Maintainability is the work a reader must do to understand code. Track two axes:
 - Before adding a layer or a piece of state, ask: does it reduce reader load elsewhere by at least as much?
 
 **The test:** can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
-
-_Adapted from pstack's `principle-minimize-reader-load` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

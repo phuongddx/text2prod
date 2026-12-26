@@ -10,5 +10,3 @@
 6. Hand back: post the plan path and stop. Execution starts on the human partner's explicit go, with the `subagent-driven-development` skill or the `executing-plans` skill.
 
 **Reply:** the plan path, the phase list with dependencies, and the open calls that need the human partner.
-
-_Adapted from pstack's `playbooks/multi-phase-plan.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

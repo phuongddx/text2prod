@@ -11,5 +11,3 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 - Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
 - Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
 - Product direction comes from the human. Execution should not block.
-
-_Adapted from pstack's `principle-never-block-on-the-human` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

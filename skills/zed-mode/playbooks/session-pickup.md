@@ -9,5 +9,3 @@
 5. Verify the inherited claims against the original goal on the real artifact (`principles/references/prove-it-works.md`). A passing prior self-report is not the proof. This playbook ends here; the routed playbook owns the rest.
 
 **Reply:** where the prior agent stopped, what you inherited vs redid (ideally nothing redone), the resume point, and the outcome.
-
-_Adapted from pstack's `playbooks/session-pickup.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

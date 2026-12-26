@@ -16,5 +16,3 @@
 6. Optional, macOS only: simulators and caches, often the next-biggest win. List with sizes first: `xcrun simctl list devices unavailable`, `xcrun simctl --set testing list` (test clones), `xcrun simctl runtime list`, Xcode `DerivedData` and `iOS DeviceSupport`, package caches (pnpm, uv, brew, yarn). Delete only what your human partner confirms (`xcrun simctl delete unavailable`, `xcrun simctl --set testing delete all`, `xcrun simctl runtime delete <id>`). Never clear a cache they said to keep.
 
 **Reply:** `df -h /` before and after with space reclaimed, the worktrees pruned, and a one-line reason for each held back (open session, open PR, or uncommitted work).
-
-_Adapted from pstack's `playbooks/worktree-cleanup.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

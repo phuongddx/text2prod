@@ -60,10 +60,10 @@ for agent in "${agents[@]}"; do
     fi
   done <<<"$refs"
 
-  if tail -1 "$agent" | grep -q 'Adapted from pstack'; then
-    pass "credit line present"
+  if grep -q 'Adapted from ' "$agent"; then
+    fail "per-file credit line present (credits live in LICENSE)"
   else
-    fail "credit line missing"
+    pass "no per-file credit line"
   fi
 done
 
@@ -109,10 +109,10 @@ for role in "${roles[@]}"; do
     pass "no Claude-only paths in a Codex role"
   fi
 
-  if tail -1 "$role" | grep -q 'Adapted from pstack'; then
-    pass "credit line present"
+  if grep -q 'Adapted from ' "$role"; then
+    fail "per-file credit line present (credits live in LICENSE)"
   else
-    fail "credit line missing"
+    pass "no per-file credit line"
   fi
 done
 

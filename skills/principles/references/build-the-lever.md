@@ -20,5 +20,3 @@ Default to building the lever. Skip it only when the task is trivial, a couple o
 The bar is triviality, not repetition. A one-off still earns a lever when the lever is what makes the work checkable. Per `references/laziness-protocol.md`, build the smallest script that does or proves the job, never a framework.
 
 Distinct from `references/encode-lessons-in-structure.md`, which makes a recurring instruction a durable guardrail. This is throughput and reviewability on the work in front of you. For scripting the verification itself, see `references/prove-it-works.md`.
-
-_Adapted from pstack's `principle-build-the-lever` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

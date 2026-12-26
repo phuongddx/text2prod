@@ -15,5 +15,3 @@ Optimize for the intended, verifiable end state rather than preserving smooth in
 - Declare where temporary breakage is acceptable
 - Keep high-signal checks for actively touched areas while migrating
 - Require full static and runtime verification at plan completion
-
-_Adapted from pstack's `principle-outcome-oriented-execution` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

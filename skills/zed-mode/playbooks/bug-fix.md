@@ -12,5 +12,3 @@ Be scientific. Every shipped line traces to runtime evidence. A belt-and-suspend
 6. Run the `verification-before-completion` skill, then `playbooks/opening-a-pr.md`.
 
 **Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
-
-_Adapted from pstack's `playbooks/bug-fix.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

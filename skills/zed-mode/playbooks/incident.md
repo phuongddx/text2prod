@@ -11,5 +11,3 @@
 7. Write the postmortem as facts. Give the timeline, the impact, the mitigation, the root cause or "open", and one structural follow-up that would have caught it (`principles/references/encode-lessons-in-structure.md`). It goes in `docs/features/<slug>/review.md` when the feature has one, and in the reply otherwise.
 
 **Reply:** impact and timeline, the mitigation and who ran it, the recovery evidence, where the evidence is saved, the state of the root cause, and the follow-up.
-
-_Original to Text2Prod._

@@ -68,5 +68,3 @@ Return your findings as a structured list:
 ### 2. [Severity] Short title
 ...
 ```
-
-_Adapted from pstack's `interrogate/references/reviewer-prompt.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

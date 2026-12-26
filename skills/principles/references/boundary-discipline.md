@@ -28,5 +28,3 @@ Code organization:
 **The tests:**
 - "Is this data crossing a system boundary right now?" If not, validation is redundant.
 - "Can this be a pure function that the shell just calls?" If yes, extract it.
-
-_Adapted from pstack's `principle-boundary-discipline` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

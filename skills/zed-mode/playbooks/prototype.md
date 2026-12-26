@@ -13,5 +13,3 @@ The one playbook where "smallest change" and the verification bar invert: speed 
 7. Present alternatives, trade-offs, and a recommendation. The output is the decision plus the throwaway artifact, not shippable code. Hand the chosen direction to `playbooks/feature.md` for the real build.
 
 **Reply:** the variants explored, the evidence (screenshots or observed output), trade-offs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.
-
-_Adapted from pstack's `playbooks/prototype.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

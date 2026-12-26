@@ -60,5 +60,3 @@ Diversity: <different models | one model, distinct angles>
 ### Agreement map
 <where reviewers agreed and diverged, and what that pattern says>
 ```
-
-_Adapted from pstack's `interrogate/SKILL.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

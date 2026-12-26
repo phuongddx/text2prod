@@ -75,5 +75,3 @@ For each security finding, trace the input path through the code and show it.
 - Authentication or authorization gaps in new endpoints
 - Secrets in code, logs, or error messages
 - TOCTOU (time-of-check to time-of-use) in security-critical paths
-
-_Adapted from pstack's `interrogate/references/rubric.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

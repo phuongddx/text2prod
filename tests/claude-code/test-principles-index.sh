@@ -19,9 +19,9 @@ fi
 check "frontmatter name" "$SKILL" "name: principles"
 check "description starts with Use when" "$SKILL" "description: Use when"
 check "citation rule present" "$SKILL" "Cite only principles whose reference file you read this session"
-check "credit line present" "$SKILL" "Adapted from pstack"
+check_absent "no per-file credit line" "$SKILL" "Adapted from "
 check "bootstrap points at the index" "$BOOTSTRAP" "principles/SKILL.md"
-check "LICENSE carries the pstack notice" "$REPO_ROOT/LICENSE" "pstack"
+check "LICENSE carries the third-party notice" "$REPO_ROOT/LICENSE" "Third-party notices"
 
 linked="$(grep -oE '\]\(references/[a-z-]+\.md\)' "$SKILL" | sed -E 's/\]\(references\/([a-z-]+)\.md\)/\1/' | sort -u)"
 linked_count="$(printf '%s\n' "$linked" | grep -c . || true)"
@@ -43,7 +43,7 @@ while IFS= read -r name; do
     continue
   fi
   check "references/$name.md has a Why" "$f" "**Why:**"
-  check "references/$name.md has the credit line" "$f" "Adapted from pstack"
+  check_absent "references/$name.md has no per-file credit line" "$f" "Adapted from "
   check_absent "references/$name.md has no frontmatter" "$f" "disable-model-invocation"
 done <<<"$linked"
 
@@ -60,7 +60,7 @@ done
 forbidden='grok|gpt-|-xhigh|[Cc]ursor|setup-pstack|deslop|control-ui|control-cli|AskQuestion|generalPurpose|watch-pr|origin pr|Graphite|/loop|poteto|\*\*principle-|\*\*[a-z-]+\*\* skill|subagent_type'
 for f in "$SKILL" "$REFS"/*.md; do
   rel="${f#"$REPO_ROOT"/}"
-  if hits="$(grep -nE "$forbidden" "$f" | grep -v 'Adapted from pstack')" && [[ -n "$hits" ]]; then
+  if hits="$(grep -nE "$forbidden" "$f")" && [[ -n "$hits" ]]; then
     echo "  [FAIL] $rel has no forbidden tokens"
     printf '%s\n' "$hits" | sed 's/^/    /'
     FAILURES=$((FAILURES + 1))

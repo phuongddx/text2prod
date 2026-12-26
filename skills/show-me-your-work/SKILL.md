@@ -82,5 +82,3 @@ Read top to bottom, follow the evidence pointers, spot-check. GitHub renders a c
 ## Composing this skill
 
 Skills that need an audit trail route it here by name and let this skill own the format. Do not restate the columns.
-
-_Adapted from pstack's `show-me-your-work/` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

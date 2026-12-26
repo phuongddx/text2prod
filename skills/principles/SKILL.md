@@ -61,5 +61,3 @@ In your reply, name each principle that changed a decision and the specific choi
 | Principle | When it applies | Rule | Read |
 | --- | --- | --- | --- |
 | **Encode Lessons in Structure** | Writing the same instruction a second time | Encode the rule as a lint, metadata flag, runtime check, or script instead of more text | [`encode-lessons-in-structure`](references/encode-lessons-in-structure.md) |
-
-_Adapted from pstack's `poteto-mode` principles index and `principle-*` skills by Lauren Tan (MIT, https://github.com/cursor/plugins)._

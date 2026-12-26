@@ -16,5 +16,3 @@ Anything a run leaves behind, such as a lock, a temporary file, a half-written r
 3. Does re-execution converge to the same end state?
 
 If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
-
-_Adapted from pstack's `principle-make-operations-idempotent` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

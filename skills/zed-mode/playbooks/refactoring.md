@@ -12,5 +12,3 @@
 8. Rebase into small ordered commits: subtraction, reshape, follow-on cleanup (`principles/references/sequence-verifiable-units.md`). Run `playbooks/opening-a-pr.md`.
 
 **Reply:** the structure that changed, the pin you held it against, the equivalence proof, the reader-load delta, what shipped and what got reverted. No new behavior.
-
-_Adapted from pstack's `playbooks/refactoring.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

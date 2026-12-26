@@ -17,5 +17,3 @@
 6. Run `playbooks/opening-a-pr.md`.
 
 **Reply:** baseline number, post-fix number, delta, artifact path.
-
-_Adapted from pstack's `playbooks/perf-issue.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

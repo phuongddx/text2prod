@@ -21,5 +21,3 @@
 7. **Read every output yourself** and compare to the judge's verdict. Disagreement means a biased judge or an ambiguous rubric. Before reporting a pass rate, apply `principles/references/explain-the-number.md`.
 
 **Reply:** variant under test, rubric, per-candidate notes, judge verdict, your synthesis, and whether to promote the variant.
-
-_Adapted from pstack's `poteto-mode/playbooks/eval.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

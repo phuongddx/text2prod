@@ -51,5 +51,3 @@ Fix rounds and retries get a fresh worker with the brief, later directives, and 
 **Resuming.** Compaction, a restart, or a new session kills your workers and memory, not the ledger. Run `playbooks/session-pickup.md` with the ledger and trail as the prior trail. Check out `orchestrate/<slug>`, re-read the standing orders, and act on each unit's last row. A `running` unit lost its worker, so salvage unpushed commits from `git worktree list` and spawn a fresh one from its brief. A `pass` whose PR head moved (`gh pr view <pr> --json headRefOid`) is void. Open `gate` rows are the questions.
 
 **Reply:** the predicate and state counts from the ledger, what landed and each open PR's live state and verdict, with links, abandoned units and why, open gates, the ledger and trail paths, and the `Attention` section the `show-me-your-work` skill requires.
-
-_Adapted from pstack's `poteto-mode/playbooks/orchestrate.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

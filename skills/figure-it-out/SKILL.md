@@ -49,5 +49,3 @@ Log the run with the `show-me-your-work` skill. Work that needed this skill is u
 Check the whole against the Phase A predicate on the real product, not just the harness. Encode any correction you made twice as a gate, a lint rule, a check, or a script (`../principles/references/encode-lessons-in-structure.md`). Then run `../zed-mode/playbooks/opening-a-pr.md`.
 
 **Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what is verified against the predicate, and what is still open.
-
-_Adapted from pstack's `figure-it-out/SKILL.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

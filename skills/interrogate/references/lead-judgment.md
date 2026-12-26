@@ -48,5 +48,3 @@ Don't dismiss findings just because they're uncomfortable. The point of adversar
 - You read it and think "...yeah, actually"
 
 Scrutinize security findings and correctness bugs harder before dismissing them, even when only one reviewer raised them. Dismissing one takes L3: the path traced and shown not to reach.
-
-_Adapted from pstack's `interrogate/references/lead-judgment.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

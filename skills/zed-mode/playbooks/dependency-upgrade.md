@@ -11,5 +11,3 @@
 7. Run the `verification-before-completion` skill, then `playbooks/opening-a-pr.md`.
 
 **Reply:** versions before and after, the breaking changes found and the call sites each touched, the proof (suite, build, resolved versions), and anything deferred.
-
-_Original to Text2Prod._

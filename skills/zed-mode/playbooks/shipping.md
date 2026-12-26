@@ -12,5 +12,3 @@
 Record each verdict and merge as a decision row in `docs/features/<slug>/review.md` when the feature has one.
 
 **Reply:** the verified run and its ceiling, each PR's verdict and who produced it, what landed and how you confirmed it, and what the next gap needs.
-
-_Adapted from pstack's `playbooks/shipping.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
