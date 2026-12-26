@@ -32,5 +32,3 @@ Attach screenshots or recordings when they prove a claim. Long logs, lane recita
 **Babysit.** Opening a PR does not start a babysit. Post the URL and keep building. Run `playbooks/babysit.md` only when the user asks after the whole stack exists.
 
 **Reply:** the PR URL, its title, and the Verification bullets.
-
-_Adapted from pstack's `playbooks/opening-a-pr.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

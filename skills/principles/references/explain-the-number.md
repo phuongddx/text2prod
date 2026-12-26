@@ -13,5 +13,3 @@ For a performance number, state what limits the number and what it could have me
 You skipped this when the evidence behind a number has no run count, no spread, or no named limiter, or when the time saved is larger than the time the changed piece took.
 
 Distinct from `references/prove-it-works.md`, which checks that an output is real.
-
-_Adapted from pstack's `principle-explain-the-number` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

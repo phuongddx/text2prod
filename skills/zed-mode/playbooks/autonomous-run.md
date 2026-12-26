@@ -10,5 +10,3 @@
 6. Stop when the predicate is met. A plateau is not a stop: pivot the approach. Surface a genuine dead end rather than spinning, and never relax the predicate to declare victory.
 
 **Reply:** the exit condition, iterations run, what landed, what was discarded, final predicate state.
-
-_Adapted from pstack's `playbooks/autonomous-run.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

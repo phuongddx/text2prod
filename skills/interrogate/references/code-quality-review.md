@@ -53,5 +53,3 @@ If none of those holds, leave explicit, actionable feedback and push for a clean
 ## Review Tone
 
 Be direct, serious, and demanding about quality. Do not be rude, but do not soften major maintainability issues into mild suggestions. If the code is making the codebase messier, say so. If the implementation missed an obvious dramatic simplification, say that too. Do not be satisfied with "maybe rename this" when the real issue is structural.
-
-_Adapted from pstack's `interrogate/references/code-quality-review.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

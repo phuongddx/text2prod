@@ -1,6 +1,6 @@
 # Bootstrap Project-Structure Offer — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use text2prod:subagent-driven-development (recommended) or text2prod:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** `using-text2prod` offers (once, never blocking) to generate the minimal AI-native starter structure when feature work starts in a repo that lacks it.
 
@@ -269,7 +269,7 @@ Expected: only `skills/using-text2prod/{SKILL.md,references/project-structure.md
 
 - [ ] **Step 1: Set up eval harness**
 
-Run: `ls evals/README.md 2>/dev/null || git clone https://github.com/prime-radiant-inc/text2prod-evals evals`
+Run: `ls evals/README.md 2>/dev/null || git clone <eval-harness-repo> evals`
 Then: `cd evals && uv sync --extra dev`
 Requires: `ANTHROPIC_API_KEY`. If missing → STOP and report; do not ship the skill change without evidence.
 

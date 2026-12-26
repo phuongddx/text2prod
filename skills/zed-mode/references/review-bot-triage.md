@@ -76,5 +76,3 @@ When a diff replaces native behavior with a hand-rolled equivalent (native stick
 ### A claim that a test drifted from the text it pins
 
 When the PR ships a test that pins prose or protocol text and the bot says test and text disagree, run the test on the PR tip before classifying. Red confirms the claim; green is the disproof for the dismissal reply. Earlier fix rounds that reworded the pinned text are exactly what causes this drift, so a run of past false alarms is no reason to skip the run.
-
-_Adapted from pstack's `poteto-mode/references/bugbot-triage.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

@@ -10,5 +10,3 @@
 When in doubt, delete. Keep only prose that changes a decision. Tell the agent to do the thing and skip the reason unless the rule is confusing without one. Point at structural sources (types, manifests, config) instead of restating them (`principles/references/encode-lessons-in-structure.md`). Delegate to other skills by path. A workflow you keep hitting that no skill captures: propose a new skill.
 
 **Reply:** what the skill does, the key design decisions, validation and eval results.
-
-_Adapted from pstack's `poteto-mode/playbooks/authoring-a-skill.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

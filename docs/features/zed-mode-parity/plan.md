@@ -1,8 +1,8 @@
-# zed-mode parity with poteto-mode Implementation Plan
+# zed-mode parity with upstream-router Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use text2prod:subagent-driven-development (recommended) or text2prod:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Land the nine poteto-mode behaviors in `zed-mode` in harness-neutral form.
+**Goal:** Land the nine upstream-router behaviors in `zed-mode` in harness-neutral form.
 
 **Architecture:** One-line triggers and short rules in `skills/zed-mode/SKILL.md`. Detail lives in new `references/` files, five new skills, and ten new playbooks. Static tests pin the wiring and a word budget. One `plugin-evals/` case per item guards the behavior.
 
@@ -16,17 +16,17 @@
 
 - Zero runtime dependencies. Ported scripts are bash with `set -euo pipefail`, `shfmt -i 2`, and pass `scripts/lint-shell.sh`.
 - No forbidden tokens from `tests/claude-code/test-playbooks.sh` in any new file except on the credit line.
-- Every ported file ends with `_Adapted from pstack's <source path> by Lauren Tan (MIT, https://github.com/cursor/plugins)._`
-- Skill references use the form ``the `<name>` skill`` and must resolve to `skills/<name>/`. An unported pstack skill appears only on a line carrying `skip: skill not ported yet (<pstack name>)`.
+- Every ported file ends with `_Adapted from upstream's <source path> (MIT)._`
+- Skill references use the form ``the `<name>` skill`` and must resolve to `skills/<name>/`. An unported upstream skill appears only on a line carrying `skip: skill not ported yet (<upstream name>)`.
 - `skills/zed-mode/SKILL.md` stays at or under 1300 words.
 - Not edited: `brainstorming`, `writing-plans`, `subagent-driven-development`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `finishing-a-development-branch`.
 - All nine land regardless of eval baseline (spec Decision).
 - Eval run: `claude plugin eval . --eval-dir plugin-evals --case <name> --allow-tools Write Edit Bash`.
 - Tasks 5 and 6: R1-R3 land regardless of baseline (spec Decision, 2026-10-31). Target harnesses are Claude Code and Codex only. Eval runs add `--runs 5 --judge-model sonnet --no-publish`. `git add` names paths; the untracked `skills-lock.json` is never staged.
 
-### pstack to text2prod name map
+### upstream to text2prod name map
 
-| pstack | text2prod |
+| upstream | text2prod |
 | --- | --- |
 | `how`, `why` | read the code inline; `git log` and `git blame` for motivation |
 | `architect`, `arena` | the `brainstorming` skill plus `principles/references/exhaust-the-design-space.md` |
@@ -35,7 +35,7 @@
 | `tdd` | the `test-driven-development` skill |
 | `deslop`, `no-comments` | the `comment-sicko` agent |
 | `principle-<x>` skill | `principles/references/<x>.md` |
-| `poteto-agent` | the `zed` agent |
+| `upstream-agent` | the `zed` agent |
 | `Task`, `AskQuestion` | "a subagent", "ask" |
 | `control-ui`, `control-cli` | drive the real surface with the tools the harness offers |
 | Bugbot | an automated reviewer |
@@ -77,7 +77,7 @@ Delegates own disjoint files and do not commit. The root integrates, reviews eac
 
 - [ ] Autonomy gains "classify before asking" and "full-autonomy grant" rules. Skill approval gates still stop.
 - [ ] New `## Triggers` section with one line each for reply style, delegate model choice, and (Task 2) the new skills.
-- [ ] `references/writing-the-reply.md`: the poteto-mode reply rules as defaults that a user output style or instruction file overrides.
+- [ ] `references/writing-the-reply.md`: the upstream-router reply rules as defaults that a user output style or instruction file overrides.
 - [ ] `references/claude-code-tools.md`: `Agent` takes `model` (`opus`, `sonnet`, `haiku`) plus `effort`; maps the Model Selection tiers. Link from Platform Adaptation.
 - [ ] Budget check passes. Commit.
 

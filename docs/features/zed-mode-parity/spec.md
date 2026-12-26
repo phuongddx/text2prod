@@ -1,15 +1,15 @@
-# Spec: zed-mode parity with poteto-mode
+# Spec: zed-mode parity with upstream-router
 
 Status: shipped
 Date: 2026-10-26
-Updated: 2026-10-31 (orchestrate supervision rules from pstack 0.15.36)
-Related: `docs/features/pstack-migration/spec.md` (deferred every item below as a later feature)
+Updated: 2026-10-31 (orchestrate supervision rules from upstream 0.15.36)
+Related: `docs/features/upstream-migration/spec.md` (deferred every item below as a later feature)
 
 ## Problem
 
 `zed-mode` (renamed from `using-text2prod` on `refactor/zed-mode-rename`)
 is the session router every text2prod user gets at session start. A
-read-only comparison against pstack 0.15.25 `poteto-mode` found nine
+read-only comparison against upstream 0.15.25 `upstream-router` found nine
 behaviors it lacks or has only inside one skill. A grep of `skills/`, `agents/` and `.agents/`
 plus a read of the nearest files, found:
 
@@ -47,7 +47,7 @@ plus a read of the nearest files, found:
    `orchestrate`, `autopilot-full`, `autopilot-stack`,
    `worktree-cleanup`) and the `figure-it-out` fallback.
 
-A follow-up on item 9: pstack 0.15.36 (`c742dd6`, cursor/plugins PR
+A follow-up on item 9: upstream 0.15.36 (`c742dd6`, upstream PR
 #1043) rewrote its Orchestrate playbook and added three supervision
 rules that text2prod's `playbooks/orchestrate.md` lacks. Today a
 coordinator drains a completion by appending a row from the worker's
@@ -71,7 +71,7 @@ built from what workers said, not from the diffs and PRs (9, R1-R3).
 
 - `CLAUDE.md`: skill content edits need eval evidence and `writing-skills`; zero dependencies.
 - `ARCHITECTURE.md`, `docs/engineering/conventions.md` (Evals section: baseline first, drop the edit when the baseline passes).
-- `docs/features/pstack-migration/spec.md`: Non-goals list these items as later features; Cursor-only parts excluded.
+- `docs/features/upstream-migration/spec.md`: Non-goals list these items as later features; Cursor-only parts excluded.
 - `skills/zed-mode/SKILL.md` (960 words, injected every session), `playbooks/*.md`, `references/*.md`.
 - `tests/claude-code/test-playbooks.sh`: playbook gate (table and files agree, named skills exist, credit line, forbidden Cursor tokens).
 - `scripts/package-codex-plugin.sh:322-331`: generates `agents/openai.yaml` when no seed exists, so new skill folders package.
@@ -83,24 +83,24 @@ Gaps:
 
 ## References
 
-- pstack 0.15.25 `skills/poteto-mode/SKILL.md` and `playbooks/*.md` (MIT, Lauren Tan): source for every item.
-- pstack `skills/unslop`, `interrogate`, `show-me-your-work`, `benchmark-checklist`, `figure-it-out`: source for the new skills.
-- pstack `docs/harness/claude-code.md`: Claude Code `Agent` takes `model` of `opus | sonnet | haiku | fable` plus `effort`; informs item 7.
+- upstream 0.15.25 `skills/upstream-router/SKILL.md` and `playbooks/*.md` (MIT): source for every item.
+- upstream `skills/unslop`, `interrogate`, `show-me-your-work`, `benchmark-checklist`, `figure-it-out`: source for the new skills.
+- upstream `docs/harness/claude-code.md`: Claude Code `Agent` takes `model` of `opus | sonnet | haiku | fable` plus `effort`; informs item 7.
 - `claude plugin eval --help`: grader types `tool_used`, `tool_order`, `regex`, `file_exists`, `llm`.
-- pstack 0.15.36, commit `c742dd6` and cursor/plugins PR #1043 (merged 2026-10-27): source for R1-R3. The PR syncs the playbook from an internal source skill. It gives no failure cases or eval data; its verification is static (harness-tree check, plugin validation, docs check, script tests 61 pass after deleting `orch.test.ts`). Its other changes move state to the Cursor Project tracker and store and delete the `orch` scripts; neither applies here, because text2prod never ported `orch` and keeps state in a committed ledger.
+- upstream 0.15.36, commit `c742dd6` and upstream PR #1043 (merged 2026-10-27): source for R1-R3. The PR syncs the playbook from an internal source skill. It gives no failure cases or eval data; its verification is static (harness-tree check, plugin validation, docs check, script tests 61 pass after deleting `orch.test.ts`). Its other changes move state to the Cursor Project tracker and store and delete the `orch` scripts; neither applies here, because text2prod never ported `orch` and keeps state in a committed ledger.
 
 ## Goals
 
 1. Each of the nine lands in text2prod in harness-neutral form.
 2. `zed-mode/SKILL.md` stays small enough to inject every session: at most 1320 words, enforced by a static test.
-3. Every new playbook and skill passes `test-playbooks.sh`, carries the pstack credit line, and names no Cursor-only tool.
+3. Every new playbook and skill passes `test-playbooks.sh`, carries the upstream credit line, and names no Cursor-only tool.
 
 ## Non-goals
 
 - `swarm`, `arena`, `architect`, `how`, `why`, `ketchup`, `technical-writing`, `deslop`, `no-comments`. Steps that name them carry `skip: skill not ported yet` or point at the text2prod equivalent (`dispatching-parallel-agents`, `brainstorming`, `comment-sicko`).
-- pstack scripts that need Bun or `commander` (`scripts/orch`, `watch-pr`, `check-plan.mjs`). Playbook steps that call them become prose steps.
+- upstream scripts that need Bun or `commander` (`scripts/orch`, `watch-pr`, `check-plan.mjs`). Playbook steps that call them become prose steps.
 - Editing `brainstorming`, `writing-plans`, `subagent-driven-development`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `finishing-a-development-branch`.
-- From pstack 0.15.36: the Project tracker and store, one owner per PR, a verifier on every PR, forking a worker for its built state (a Claude Code fork copies the coordinator, not a worker; a worker's built state already persists in its worktree), sub-coordinator sampling, and the slimmer brief. Rules 0.15.36 restates that `orchestrate.md` already has (liveness by pushes, never messaging a worker to check on it, retry by cause, a verdict per head SHA) are not re-added.
+- From upstream 0.15.36: the Project tracker and store, one owner per PR, a verifier on every PR, forking a worker for its built state (a Claude Code fork copies the coordinator, not a worker; a worker's built state already persists in its worktree), sub-coordinator sampling, and the slimmer brief. Rules 0.15.36 restates that `orchestrate.md` already has (liveness by pushes, never messaging a worker to check on it, retry by cause, a verdict per head SHA) are not re-added.
 - A Codex eval runner.
 
 ## Constraints
@@ -125,7 +125,7 @@ Gaps:
 | 6 | Measured number | new `benchmark-checklist` skill; step in `playbooks/perf-issue.md` | None. |
 | 7 | Model tiering | One `SKILL.md` line: every delegate picks its model per `subagent-driven-development` Model Selection. No new tier table. | Already harness-neutral. Codex mapping exists at `references/codex-tools.md:62`. Claude Code gets one line there or in a new `references/claude-code-tools.md`: `model` plus `effort`. |
 | 8 | Review-bot triage | `references/review-bot-triage.md`; step in `playbooks/babysit.md` | Generic "automated reviewer" (any bot that comments on a PR), not one product. |
-| 9 | Ten playbooks plus `figure-it-out` | `playbooks/*.md`, new `figure-it-out` skill, rows in the router table | `orchestrate` and `autopilot-*` use worktree-isolated subagents and `gh`; cloud agents and `orch` become prose steps. `worktree-cleanup` ships `worktree-audit.sh` if it passes the dependency check. `orchestrate` later took three supervision rules from pstack 0.15.36 (`c742dd6`); see Orchestrate supervision rules. |
+| 9 | Ten playbooks plus `figure-it-out` | `playbooks/*.md`, new `figure-it-out` skill, rows in the router table | `orchestrate` and `autopilot-*` use worktree-isolated subagents and `gh`; cloud agents and `orch` become prose steps. `worktree-cleanup` ships `worktree-audit.sh` if it passes the dependency check. `orchestrate` later took three supervision rules from upstream 0.15.36 (`c742dd6`); see Orchestrate supervision rules. |
 
 ### Phases
 
@@ -138,7 +138,7 @@ never edits an earlier phase's files.
 3. **Playbooks.** `figure-it-out` and the remaining eight playbooks (item 9), riskiest first: `orchestrate`, `autopilot-full`, `autopilot-stack`, then the rest.
 4. **Orchestrate supervision.** The two eval cases (rows 10 and 11 below) with a baseline run on the unedited plugin, then the `orchestrate.md` edit and its eval run.
 
-### Orchestrate supervision rules (pstack 0.15.36)
+### Orchestrate supervision rules (upstream 0.15.36)
 
 Three rules, all in step 4 (Drain), because that step already runs
 before any report:
@@ -159,7 +159,7 @@ before any report:
   landed and each open PR's live state.
 
 Step 4 today says a diff that needs review "becomes a verifier unit,
-never a drain task". pstack's old text said the same, and 0.15.36
+never a drain task". upstream's old text said the same, and 0.15.36
 reverses it. The two are reconciled by depth: the coordinator reads a
 diff to check scope and that the work exists; a full review is still a
 verifier unit, so a drain stays cheap.
@@ -176,7 +176,7 @@ verifier unit, so a drain stays cheap.
 
 Unchanged: the brief template, the ledger columns and states,
 `feature-artifacts.md`, `SKILL.md`, both harness references, the credit
-line, and `LICENSE` (its pstack notice already covers
+line, and `LICENSE` (its upstream notice already covers
 `skills/zed-mode/`).
 
 ### Evals
@@ -208,7 +208,7 @@ observable effect is R3's.
 
 - Baseline already passes: the edit still lands (see Decision); the run is recorded in `review.md`.
 - A ported script fails the dependency check: the playbook step becomes prose, recorded in `review.md`.
-- A step names an unported skill: `skip: skill not ported yet` with the pstack name.
+- A step names an unported skill: `skip: skill not ported yet` with the upstream name.
 - `SKILL.md` over budget: move text to `references/` before landing; the static test blocks the commit group.
 - Case 10 or 11 fails on the edited plugin: revise the wording and rerun, at most two rounds. Still failing: record a `review.md` finding and ask the human partner before landing.
 - `gh` missing or unauthenticated in the eval sandbox: the expected path. The `tool_used` grader counts the attempt; the `llm` grader checks the reply says live state is unconfirmed.
@@ -226,7 +226,7 @@ nine land regardless of baseline, overriding `conventions.md`'s drop
 rule for this feature. Evals still ship, as regression guards run on
 the edited plugin, and their results go in `review.md`.
 
-On 2026-10-31 the human partner chose to cherry-pick R1-R3 from pstack
+On 2026-10-31 the human partner chose to cherry-pick R1-R3 from upstream
 0.15.36 rather than mirror its rewrite, to record the change in this
 feature, and to land all three regardless of baseline. The drop rule is
 waived for R1-R3 as well. Cases 10 and 11 ship as regression guards,

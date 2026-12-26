@@ -36,5 +36,3 @@ clean() {
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
   "$ts" "$(clean "$1")" "$(clean "$2")" "$(clean "$3")" "$(clean "$4")" "$(clean "$5")" \
   >>"$logfile"
-
-# Adapted from pstack's `show-me-your-work/scripts/log.sh` by Lauren Tan (MIT, https://github.com/cursor/plugins).

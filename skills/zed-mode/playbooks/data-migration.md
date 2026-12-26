@@ -12,5 +12,3 @@
 8. Run the `verification-before-completion` skill, then `playbooks/opening-a-pr.md`.
 
 **Reply:** the invariant with its before and after values, the dry-run results, each step's rollback, what ran in production and who approved it, and what remains to contract.
-
-_Original to Text2Prod._

@@ -223,4 +223,4 @@ OpenCode checks unpinned git plugins for updates on its own. Pin a tag, as in `g
 - [The bootstrap skill](../skills/zed-mode/SKILL.md) for The Rule, the playbook table, and the autonomy rules.
 - [The principles index](../skills/principles/SKILL.md) for all 24 principles.
 - [Codex tool notes](../skills/zed-mode/references/codex-tools.md) for multi-agent setup, model routing, and the delegate role install.
-- [The pstack migration spec](features/pstack-migration/spec.md) for the eval results quoted in this guide.
+- [The upstream migration spec](features/upstream-migration/spec.md) for the eval results quoted in this guide.

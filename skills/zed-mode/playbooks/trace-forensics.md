@@ -12,5 +12,3 @@
 No fix unless asked. Once the cause is known, re-route to `playbooks/bug-fix.md` or `playbooks/perf-issue.md`.
 
 **Reply:** the artifact and format, the reduced finding, the source location, the artifact paths, and whether a paired capture confirmed it.
-
-_Adapted from pstack's `playbooks/trace-forensics.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

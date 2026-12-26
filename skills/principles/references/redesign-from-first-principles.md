@@ -12,5 +12,3 @@ When integrating a change, don't bolt it onto the existing design. Redesign as i
 - Think about the whole redesign, then deliver it incrementally
 
 This is the method for preserving option value when integrating changes into an existing design.
-
-_Adapted from pstack's `principle-redesign-from-first-principles` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

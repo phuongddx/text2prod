@@ -55,7 +55,7 @@ dispatch (see Testing).
   premise check in Testing.
 - `plugin-evals/dispatch-names-shape/`: grader pattern reused here.
 - Sibling specs: `evidence-and-correction`, `link-skills-to-project-structure`,
-  `pstack-migration`, `spec-only-artifacts` (shipped), `zed-mode-parity`
+  `upstream-migration`, `spec-only-artifacts` (shipped), `zed-mode-parity`
   (approved). None overlaps.
 
 Gaps:

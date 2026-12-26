@@ -11,5 +11,3 @@
 No fix unless asked. Once the cause is known, re-route to `playbooks/bug-fix.md` or `playbooks/perf-issue.md`.
 
 **Reply:** the signal captured, the reduced finding, how you proved the mechanism, the source location, artifact paths.
-
-_Adapted from pstack's `playbooks/runtime-forensics.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

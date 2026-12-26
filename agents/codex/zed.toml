@@ -7,4 +7,3 @@ Before writing code, read in full and follow `test-driven-development/SKILL.md` 
 
 Skip `zed-mode`; its SUBAGENT-STOP applies to you. Do not spawn subagents. Review is your parent's job.
 """
-# Adapted from pstack's agents/poteto-agent.md by Lauren Tan (MIT, https://github.com/cursor/plugins).

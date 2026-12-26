@@ -44,7 +44,7 @@ reviewer subagents it dispatches, and the human partner who reads the
 reports and inherits the code.
 
 No logged incident triggered this spec. The ideas come from reading
-pstack's `poteto-mode` delegation workflow (see References). Each lands
+upstream's `upstream-router` delegation workflow (see References). Each lands
 only if an eval shows the current skill missing the case (see Constraints
 and Testing). A Claude Code agent wrapper (`agents/karen.md`) was built
 first and set aside; see Non-goals.
@@ -73,7 +73,7 @@ first and set aside; see Non-goals.
   `model` and `reasoning_effort` overrides; `agent_type` role files
   attach only to isolated forks.
 - `docs/features/evidence-and-correction/spec.md` (shipped): the
-  precedent for landing pstack-derived ideas one eval at a time.
+  precedent for landing upstream-derived ideas one eval at a time.
 - Sibling specs: `code-intel-aware-exploration` (superseded),
   `link-skills-to-project-structure` (shipped), `spec-only-artifacts`
   (shipped). None overlaps.
@@ -88,20 +88,20 @@ Gaps:
 All sources are local files read in this session. No web research was
 done.
 
-- `~/.claude/plugins/cache/cursor-plugins/pstack/0.15.25/skills/poteto-mode/SKILL.md`,
+- `<upstream>/0.15.25/skills/upstream-router/SKILL.md`,
   Subagents section: fresh subagents by default with consolidated scope;
   the lead reviews the diff and writes its own summary. Informed the
   fresh-by-default rule and the re-dispatch block.
 - Same file, Non-negotiables: "Any code → name the data shape first".
   Informed the `## Data shape` slot.
-- `.../skills/poteto-mode/playbooks/feature.md`, steps 3 and 4: the
+- `.../skills/upstream-router/playbooks/feature.md`, steps 3 and 4: the
   four-item throughput checkpoint, and the brief that names file paths,
   data shape, and success criteria. Informed the checkpoint and the
   `## Done means` slot.
-- `.../skills/poteto-mode/playbooks/orchestrate.md`, the brief template
+- `.../skills/upstream-router/playbooks/orchestrate.md`, the brief template
   (GOAL, SCOPE, ACCEPTANCE, VERIFY, REPORT) and the verifier-on-a-
   different-family rule. Informed the cross-family reviewer line.
-- `.../agents/poteto-agent.md`: a delegate that reads its methodology
+- `.../agents/upstream-agent.md`: a delegate that reads its methodology
   before working. Considered and set aside as the primary mechanism; see
   Non-goals.
 - `.../docs/harness/claude-code.md`: model and effort mapping for Claude

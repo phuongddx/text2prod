@@ -55,11 +55,11 @@ while IFS= read -r name; do
     FAILURES=$((FAILURES + 1))
   fi
   check "playbooks/$name.md has a Reply contract" "$f" "**Reply:**"
-  if grep -qE 'Adapted from pstack|^_Original to Text2Prod\._$' "$f"; then
-    echo "  [PASS] playbooks/$name.md has a provenance line"
-  else
-    echo "  [FAIL] playbooks/$name.md has a provenance line"
+  if grep -qE '^_Adapted from |^_Original to Text2Prod\._$' "$f"; then
+    echo "  [FAIL] playbooks/$name.md has no per-file credit line (credits live in LICENSE)"
     FAILURES=$((FAILURES + 1))
+  else
+    echo "  [PASS] playbooks/$name.md has no per-file credit line (credits live in LICENSE)"
   fi
 
   while IFS= read -r line || [[ -n "$line" ]]; do
@@ -109,7 +109,7 @@ while IFS= read -r name; do
     echo "  [PASS] playbooks/$name.md ships no unported-step stub"
   fi
 
-  if hits="$(grep -nE "$forbidden" "$f" | grep -v 'Adapted from pstack')" && [[ -n "$hits" ]]; then
+  if hits="$(grep -nE "$forbidden" "$f")" && [[ -n "$hits" ]]; then
     echo "  [FAIL] playbooks/$name.md has no forbidden tokens"
     printf '%s\n' "$hits" | sed 's/^/    /'
     FAILURES=$((FAILURES + 1))

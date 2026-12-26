@@ -19,5 +19,3 @@ One change, one measurement, keep or revert. Never stack untested changes, and n
 8. Run `playbooks/opening-a-pr.md` with the kept commits in the order they landed.
 
 **Reply:** the metric and target, baseline to final with the percent delta, iterations run (kept vs reverted), each kept change on one line, the decision log path, and the best idea you would try next.
-
-_Adapted from pstack's `playbooks/hillclimb.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

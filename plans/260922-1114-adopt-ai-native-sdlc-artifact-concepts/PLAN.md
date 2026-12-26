@@ -1,6 +1,6 @@
 # Adopt AI-Native SDLC Artifact Concepts — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use text2prod:subagent-driven-development (recommended) or text2prod:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add the missing AI-native SDLC concepts (thin architecture doc, `intent.md`/`review.md` templates, feature-workflow doc) without moving any existing file or touching manifests/skills.
 

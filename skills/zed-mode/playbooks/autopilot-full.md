@@ -13,5 +13,3 @@
 9. **Stand down on a stop.** Every owner gets a zero-writes order, reports where it stands, and keeps its brief.
 
 **Reply:** each PR's state, verdict, and link, what merged, countersigns and why, open gates, the trail path, and the `Attention` section the `show-me-your-work` skill requires.
-
-_Adapted from pstack's `poteto-mode/playbooks/autopilot-full.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

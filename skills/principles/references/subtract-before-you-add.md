@@ -14,5 +14,3 @@ Make simplification a continual investment. Leave the design slightly simpler an
 - No speculative validators, parsers, or guards beyond what the spec demands
 - Simplify prompts (remove redundant instructions, excessive templates)
 - When a reference has no novel content, delete it rather than leaving a stub
-
-_Adapted from pstack's `principle-subtract-before-you-add` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

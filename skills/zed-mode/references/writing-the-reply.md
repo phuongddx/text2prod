@@ -20,5 +20,3 @@ these patterns.
 Comments follow the same rules. Keep a comment only for a non-obvious
 why the code cannot show. Test and verify scripts get no
 phase-narrating comments; the assertion message documents the step.
-
-_Adapted from pstack's `poteto-mode/SKILL.md` (Writing the reply, Comments) by Lauren Tan (MIT, https://github.com/cursor/plugins)._

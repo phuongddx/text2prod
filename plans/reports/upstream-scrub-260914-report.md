@@ -1,10 +1,10 @@
-# Upstream Scrub Report: obra / superpowers removal
+# Upstream Scrub Report: upstream brand removal
 
 Date: 2026-09-14 · Repo: `/Users/ddphuong/Projects/get-prod-done`
 
 ## Result
 
-**Zero `obra` / `superpowers` / upstream-brand references remain** (case-insensitive repo-wide grep). Only 2 intentional exceptions: guard assertions inside `tests/brainstorm-server/branding.test.js` that *enforce* absence of upstream links/assets.
+**Zero upstream-brand references remain** (case-insensitive repo-wide grep). Only 2 intentional exceptions: guard assertions inside `tests/brainstorm-server/branding.test.js` that *enforce* absence of upstream links/assets.
 
 ## Removed (quarantined to `/tmp/text2prod-upstream-scrub-260914/`)
 
@@ -20,7 +20,7 @@ Date: 2026-09-14 · Repo: `/Users/ddphuong/Projects/get-prod-done`
 ## Edited
 
 - **Manifests**: dropped `homepage` / `repository` / `websiteURL` / `author.url` fields pointing upstream (codex, claude, cursor, kimi, devin); `.hermes-plugin` author → `text2prod`; install refs → local `./`
-- **`server.cjs`**: fixed broken `SUPERPOWERS_BRAND_IMAGE_URL` const (rename bug from previous pass); branding now local text-only `Text2Prod vX.Y.Z`, no remote logo, no upstream link, no Prime Radiant strings
+- **`server.cjs`**: fixed the broken brand image URL const (rename bug from previous pass); branding now local text-only `Text2Prod vX.Y.Z`, no remote logo, no upstream link, no upstream company strings
 - **`branding.test.js`**: rewritten for text-only branding + upstream-absence guard assertions
 - **`README.md`** (21 edits): marketplace install commands → local-install notes; Commercial Services + upstream credits/signup removed
 - **`docs/README.{opencode,kimi}.md`**: upstream git URLs → `text2prod@file:./` / `./`

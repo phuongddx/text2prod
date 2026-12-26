@@ -15,5 +15,3 @@ When two or more fixes that share one premise have failed the same gate, suspect
 **Stop:** Do not start the next fix before the premise is written down and tested.
 
 This principle is distinct from `references/redesign-from-first-principles.md`, which rebuilds a design around a new requirement. It questions a fact the current design assumes.
-
-_Adapted from pstack's `principle-attack-the-premise` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

@@ -17,5 +17,3 @@ At code level, DRY the structure, not every line. Types and data models should c
 Each increment should land a coherent abstraction or deepen one that exists. Do not spread a new capability across callers as special-case coordination.
 
 Subtraction comes before scaffolding. Remove dead code first, then lay foundations.
-
-_Adapted from pstack's `principle-foundational-thinking` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

@@ -4,7 +4,7 @@ Date: 2026-09-27 · Harness: Claude Code 2.1.283 headless (`claude -p --plugin-d
 
 ## Method caveat
 
-Official drill harness (`prime-radiant-inc/text2prod-evals`) is unavailable per the task brief. Manual protocol used instead, matching `plans/260922-2005-init-project-skill/eval-report.md`: real Claude Code sessions against throwaway git repos under a `mktemp -d` root, deterministic file/SHA-256 assertions, transcript review. Single harness, n=1 per scenario.
+Official drill harness (the upstream eval repository) is unavailable per the task brief. Manual protocol used instead, matching `plans/260922-2005-init-project-skill/eval-report.md`: real Claude Code sessions against throwaway git repos under a `mktemp -d` root, deterministic file/SHA-256 assertions, transcript review. Single harness, n=1 per scenario.
 
 **Plugin-shadowing precondition.** A different, older copy of this plugin is installed globally as `text2prod` v6.3.0 (`~/.claude/plugins/marketplaces/text2prod-dev` and `~/.claude/plugins/cache/text2prod-dev`), same plugin `name`, which risks shadowing `--plugin-dir`. Probe run in a throwaway repo:
 

@@ -15,5 +15,3 @@ Babysitting starts when the user asks for it, normally once a phase or a whole s
 9. **Stop at the human's line.** Owner approval is a wait, not a blocker to fix. Babysitting never authorizes merging; only an explicit request to merge or land does, and that routes to `playbooks/shipping.md`.
 
 **Reply:** the mode, the frontier PR and its state, what you fixed, what you are waiting on, and the one blocker (if any) that needs the owner.
-
-_Adapted from pstack's `playbooks/babysit.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

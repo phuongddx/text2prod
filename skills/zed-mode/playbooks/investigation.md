@@ -10,5 +10,3 @@
 No PR and no edits. If the investigation precedes a code change, hand back to the user and re-route to `playbooks/bug-fix.md` or `playbooks/feature.md`.
 
 **Reply:** the investigation output. For "are we sure?" answers, give your real judgment with reasons; push back if the premise is wrong (see Autonomy in `SKILL.md`).
-
-_Adapted from pstack's `playbooks/investigation.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._

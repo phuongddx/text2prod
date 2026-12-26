@@ -4,7 +4,7 @@ Date: 2026-09-22 · Harness: Claude Code 2.1.278 headless (`claude -p --plugin-d
 
 ## Method caveat
 
-Official drill harness (`prime-radiant-inc/text2prod-evals`) is **private/unavailable** (HTTP 404; SSH no access). Equivalent manual protocol used instead: real Claude Code sessions against throwaway git repos, deterministic assertions on resulting trees + SHA-256 immutability checks + transcript review. Single harness, n=1 per scenario — weaker than drill's multi-session adversarial sweep; flagged for any future upstream PR.
+Official drill harness (the upstream eval repository) is **private/unavailable** (HTTP 404; SSH no access). Equivalent manual protocol used instead: real Claude Code sessions against throwaway git repos, deterministic assertions on resulting trees + SHA-256 immutability checks + transcript review. Single harness, n=1 per scenario — weaker than drill's multi-session adversarial sweep; flagged for any future upstream PR.
 
 ## Results
 

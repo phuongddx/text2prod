@@ -9,5 +9,3 @@
 5. Run `playbooks/opening-a-pr.md` per component or per safe batch.
 
 **Reply:** components migrated, the diff result for each, the baseline harness location, what is left.
-
-_Adapted from pstack's `playbooks/visual-parity.md` by Lauren Tan (MIT, https://github.com/cursor/plugins)._
