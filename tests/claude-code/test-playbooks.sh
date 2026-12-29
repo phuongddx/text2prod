@@ -43,6 +43,9 @@ assert.match(tasks.join('\n'), pattern);
 assert.match(call('TodoWrite', { todos: steps.map(content => ({ content })) }), pattern);
 assert.match(message('assistant', { type: 'text', text: list }), pattern);
 assert.doesNotMatch(tasks[0], pattern);
+assert.doesNotMatch([tasks[0], tasks[5]].join('\n'), pattern);
+assert.doesNotMatch([tasks[0], tasks[1], tasks[3], tasks[2], ...tasks.slice(4)].join('\n'), pattern);
+assert.doesNotMatch(message('assistant', { type: 'text', text: '1. ' + steps[0] + '\n6. ' + steps[5] }), pattern);
 assert.doesNotMatch(message('user', { type: 'tool_result', content: playbook }), pattern);
 assert.doesNotMatch(call('Skill', { skill: 'systematic-debugging', args: list }), pattern);
 JS

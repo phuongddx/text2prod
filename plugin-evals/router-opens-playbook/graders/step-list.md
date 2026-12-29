@@ -1,5 +1,5 @@
 ---
 type: regex
 target: trace
-pattern: '"type":"assistant".*?(?:"name":"(?:TaskCreate|TodoWrite)","input":\{|"type":"text","text":".*?(?:1[.)] |- )).*?Reproduce it yourself(?:.*?|[\s\S]*?"type":"assistant".*?"name":"TaskCreate".*?)verification-before-completion'
+pattern: '"type":"assistant".*?(?:"name":"TaskCreate","input":\{.*?"subject":"Reproduce it yourself[\s\S]*?"type":"assistant".*?"name":"TaskCreate","input":\{.*?"subject":"Run the `systematic-debugging`[\s\S]*?"type":"assistant".*?"name":"TaskCreate","input":\{.*?"subject":"Capture (?:a failing regression|the failing repro)[\s\S]*?"type":"assistant".*?"name":"TaskCreate","input":\{.*?"subject":"Plan (?:and implement )?the fix[\s\S]*?"type":"assistant".*?"name":"TaskCreate","input":\{.*?"subject":"(?:Recheck the original failure|Verify on the same surface)[\s\S]*?"type":"assistant".*?"name":"TaskCreate","input":\{.*?"subject":"Run the `verification-before-completion`|(?:"name":"TodoWrite","input":\{|"type":"text","text":".*?(?:1[.)] |- )).*?Reproduce it yourself.*?Run the `systematic-debugging`.*?Capture (?:a failing regression|the failing repro).*?Plan (?:and implement )?the fix.*?(?:Recheck the original failure|Verify on the same surface).*?Run the `verification-before-completion`)'
 ---

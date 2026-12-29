@@ -52,6 +52,6 @@ In-repo `claude plugin eval` cases live in `plugin-evals/<case>/` (`prompt.md` p
 claude plugin eval . --eval-dir plugin-evals --case router-opens-playbook --runs 5 --keep-temp --no-publish
 ```
 
-The plain bug report scores a read of `bug-fix.md`, the first and last task markers in assistant output, and a `systematic-debugging` invocation separately. The trace regex covers `TaskCreate`, `TodoWrite` and an in-chat list. Check the intervening steps and their order in the retained trace. A playbook read alone can put the entire checklist in a tool result.
+The plain bug report scores a read of `bug-fix.md`, six ordered task markers in assistant output, and a `systematic-debugging` invocation separately. The trace regex covers `TaskCreate`, `TodoWrite` and an in-chat list. A playbook read alone can put the entire checklist in a tool result. If the task wording changes, update the markers and run `bash tests/claude-code/test-playbooks.sh`. Inspect the retained trace to check when the list appeared relative to the skill invocation.
 
 Use `brainstorm-before-building` for a feature, `router-reads-playbook` for an explicit request, and `no-overtrigger-on-question` for a standalone question. For Codex and OpenCode, run the same prompt bodies in fresh projects and inspect the file reads, skill loads and messages. Check for an existing global bootstrap before interpreting a control run.
