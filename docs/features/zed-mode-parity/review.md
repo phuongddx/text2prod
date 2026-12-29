@@ -83,6 +83,36 @@ Two harness facts read from the traces: the sandbox blocks `git` and
 headless browsers, and a `zed` subagent there cannot find the plugin's
 skill files (case 7 trace).
 
+### Automatic routing follow-up
+
+Claude Code 2.1.358 with `claude-opus-5-6` ran the same bug prompt and
+graders on the previous release (`7c4aa8f`) and the revised router
+(`441ae4a`). These are small samples. See [the replay instructions](../../testing.md#automatic-routing).
+
+| Bug report check | Previous | Revised |
+| --- | ---: | ---: |
+| Read the bug-fix playbook | 0/5 | 5/5 |
+| Listed all six steps in order | 0/5 | 5/5 |
+| Invoked systematic debugging | 5/5 | 5/5 |
+
+The revised traces showed six TaskCreate calls before debugging. Replaying
+the stricter six-marker check on all ten traces gave the same result.
+Feature playbook reads went from 0/2 to 2/2. Both revised runs invoked
+brainstorming. Both standalone JavaScript questions got a direct answer.
+
+- **Codex CLI 0.180.0.** Skill discovery alone missed the bug and feature
+  playbooks. With the hook output supplied as developer context, both
+  prompts opened the right playbook, listed steps and loaded the skill.
+  The standalone question got a direct answer. The app server recognized
+  the plugin hook and the archive test executed it. Activation in an
+  installed session after user trust remains unverified.
+- **OpenCode 2.6.6.** The original bug run went straight to debugging.
+  With the revised plugin and a sample cart and React settings page,
+  both requests opened the correct playbook and loaded the expected skill.
+  The CLI omitted the visible checklist. In an empty project one feature
+  run stopped to locate the app before loading brainstorming. The standalone
+  question got a direct answer.
+
 ## Decisions
 
 Rulings made on the human partner's behalf. Evidence: a pointer if the

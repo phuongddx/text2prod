@@ -85,7 +85,7 @@ codex plugin marketplace add https://github.com/phuongddx/text2prod.git
 codex plugin add text2prod@text2prod
 ```
 
-You can also open `/plugins`, search for `text2prod`, and select `Install Plugin`. For automatic routing, review the Bash startup hook in `/hooks`, trust it and start a fresh session.
+You can also open `/plugins`, search for `text2prod`, and select `Install Plugin`. For automatic routing, [review the Bash startup hook](https://developers.openai.com/codex/hooks#review-and-trust-hooks) in `/hooks` (CLI) or Settings → Hooks (app), trust it and start a fresh session.
 
 ### Codex App
 
