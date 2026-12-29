@@ -1,6 +1,6 @@
 ### Feature
 
-**You own the design. Plan, review, verify.** Delegate implementation; stay in the lead. This playbook is the spec → plan → implementation → review chain as steps.
+**You own the design.** Delegate implementation and stay in the lead. Open the task list first. Invoke the `brainstorming` skill before asking design questions, even when project files are missing.
 
 1. Read the affected subsystem's code and docs before designing; cite paths.
 2. Run the `brainstorming` skill: classify (spike, bounded, architectural), agree the understanding note, present the design, and get approval. Architectural work ends with an approved `docs/features/<slug>/spec.md`.
