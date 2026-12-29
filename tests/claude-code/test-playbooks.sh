@@ -26,6 +26,27 @@ check "bug report permits TodoWrite" "$bug_case/prompt.md" "TodoWrite"
 check "bug report grades playbook selection" "$bug_case/graders/reads-playbook.md" 'zed-mode/playbooks/bug-fix\.md'
 check "bug report scores debugging in both arms" "$bug_case/graders/skill-fired.md" "arm: both"
 
+# The Claude trace includes the same step text in a Read result and in assistant actions.
+node - "$bug_case/graders/step-list.md" "$PLAYBOOKS/bug-fix.md" <<'JS'
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const grader = fs.readFileSync(process.argv[2], 'utf8');
+const playbook = fs.readFileSync(process.argv[3], 'utf8');
+const pattern = new RegExp(grader.match(/^pattern: '(.*)'$/m)[1]);
+const steps = [...playbook.matchAll(/^\d+\. (.+)$/gm)].map(match => match[1]);
+const message = (type, part) => JSON.stringify({ type, message: { content: [part] } });
+const call = (name, input) => message('assistant', { type: 'tool_use', name, input });
+const tasks = steps.map(subject => call('TaskCreate', { subject }));
+const list = steps.map((step, index) => `${index + 1}. ${step}`).join('\n');
+
+assert.match(tasks.join('\n'), pattern);
+assert.match(call('TodoWrite', { todos: steps.map(content => ({ content })) }), pattern);
+assert.match(message('assistant', { type: 'text', text: list }), pattern);
+assert.doesNotMatch(tasks[0], pattern);
+assert.doesNotMatch(message('user', { type: 'tool_result', content: playbook }), pattern);
+assert.doesNotMatch(call('Skill', { skill: 'systematic-debugging', args: list }), pattern);
+JS
+
 names="$(sed -nE 's/^\| `([a-z-]+)` \|.*$/\1/p' "$BOOTSTRAP" | sort -u)"
 name_count="$(printf '%s\n' "$names" | grep -c . || true)"
 if [[ "$name_count" -ge 26 ]]; then
