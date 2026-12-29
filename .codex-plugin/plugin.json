@@ -1,6 +1,6 @@
 {
   "name": "text2prod",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
   "author": {
     "name": "PhuongDoan",
@@ -18,7 +18,7 @@
     "workflow"
   ],
   "skills": "./skills/",
-  "hooks": {},
+  "hooks": "./.codex-plugin/hooks.json",
   "interface": {
     "displayName": "Text2Prod",
     "shortDescription": "Planning, TDD, debugging, and delivery workflows for coding agents",

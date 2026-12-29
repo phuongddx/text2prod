@@ -1,8 +1,8 @@
 ---
-description: A bug report should open the bug-fix playbook's steps as a todo list before any fix.
+description: A plain bug report should open the bug-fix playbook, list its steps and trigger systematic debugging before a fix.
 tags: [trigger, router]
 max_turns: 15
-allowed_tools: [Read, Glob, Grep, Skill, TodoWrite]
+allowed_tools: [Read, Glob, Grep, Skill, TodoWrite, TaskCreate]
 ---
 
 My tests started failing after I refactored this. Can you just fix it?

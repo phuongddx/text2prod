@@ -46,7 +46,7 @@ When skills request actions, substitute OpenCode V2 equivalents:
 - Search file contents → \`grep\`; find files by pattern → \`glob\`
 - Fetch a URL → \`webfetch\`; web search → \`websearch\`
 - Dispatch a subagent → \`subagent\` with the agent ID, a short description, and a complete, self-contained prompt (\`background: true\` for parallel work). Implementation delegates: this plugin registers \`zed\` (implementation) and \`comment-sicko\` (read-only comment pass) — dispatch them by name. \`zed\`'s system prompt carries its contract: read \`test-driven-development/SKILL.md\` and \`verification-before-completion/SKILL.md\` in full, under the skills base directory above, before writing any code
-- Create/update todos → OpenCode has no native todo tool; track progress in a plan file or TODO.md instead
+- Create/update todos → use a numbered chat message for the task list.
 - Invoke a skill → the native \`skill\` tool with the skill's exact ID (e.g. \`brainstorming\`)
 
 OpenCode advertises available skills (id, name, description) at every model

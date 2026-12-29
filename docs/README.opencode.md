@@ -110,8 +110,7 @@ OpenCode V2 these resolve to:
 - "Fetch a URL" / "web search" → `webfetch` / `websearch`
 - "Dispatch a subagent" → `subagent` with the agent ID, a description, and a
   complete prompt (`background: true` for parallel work)
-- "Create/update todos" → no native todo tool in V2; track progress in a plan
-  file or `TODO.md`
+- "Create/update todos" → show the numbered playbook steps in chat.
 - "Invoke a skill" → the native `skill` tool with the skill's exact ID
 
 Machine names verified against the

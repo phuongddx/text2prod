@@ -110,6 +110,7 @@ const main = async () => {
   assert.ok(text.includes('`skill` tool'), 'tool mapping inlined');
   assert.ok(text.includes('`subagent`'), 'subagent mapping');
   assert.ok(text.includes('`shell`'), 'shell mapping');
+  assert.match(text, /Create\/update todos.*chat message/, 'keep read-only work in chat');
 
   // --- dedup guard: hook is idempotent on an assembly that already has us ---
   await ctx.state.hooks.context(event);

@@ -1,40 +1,21 @@
 ---
 name: zed-mode
-description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
+description: Use when starting a conversation or a new coding task, especially for bug reports, failing tests, feature requests, refactors, codebase questions and PRs. Applies before debugging, brainstorming or implementation, even when the user names no workflow.
 ---
 
 <SUBAGENT-STOP>
 If you were dispatched as a subagent to execute a specific task, ignore this skill.
 </SUBAGENT-STOP>
 
-<EXTREMELY-IMPORTANT>
-If you think there is even a 1% chance a skill might apply to what you are doing, you ABSOLUTELY MUST invoke the skill.
-
-IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
-
-This is not negotiable. You cannot rationalize your way out of this.
-</EXTREMELY-IMPORTANT>
-
-## The Rule
-
-**Invoke relevant or requested skills BEFORE any response or action** — including clarifying questions, exploring the codebase, or checking files. If it turns out wrong for the situation, you don't have to use it.
-
-**Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
-
-**Before a design, debugging, delegation, or verification decision:** read `principles/SKILL.md` (the text2prod:principles skill), then the reference for each principle that applies, and follow its citation rule. In your final reply, name each principle that changed a choice and the choice it changed.
-
-Then announce "Using [skill] to [purpose]" in your human partner's language and follow the skill exactly. If it has a checklist, create a todo per item.
-
-## Skill Priority
-
-When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Text2Prod' most common process skills, but the rule holds for any of them.
-
-- "Let's build X" → text2prod:brainstorming first, then implementation skills.
-- "Fix this bug" → text2prod:systematic-debugging first, then domain skills.
-
 ## Playbooks
 
-Match the request to one playbook from the table and read its file at `playbooks/<name>.md`. Then open a step list whose first items are the playbook's steps, copied verbatim, before any task-specific items. Use the session's task tool (`TodoWrite`, `TaskCreate`, or `update_plan`) when it has one; otherwise keep the list in your reply and update it at each step. A step you choose not to do stays in the list with `skip: <one-line reason>`. Route to the skill each step names as the step fires. When no playbook fits, or the work is large, cross-cutting, or reviewed after you step away, run the `figure-it-out` skill and say which playbooks you considered.
+For each new task, **read the matching playbook first**, even when the user just pastes a failure or asks for a small change. Continue the current list on follow-ups. Answer standalone conceptual questions directly.
+
+1. **Read.** Choose the most specific row by intent. Read `playbooks/<name>.md` relative to this skill's directory in a tool call by itself. Failing tests → `playbooks/bug-fix.md`. New behavior → `playbooks/feature.md`. Codebase walkthrough → `playbooks/investigation.md`.
+2. **List.** The next action is the playbook's numbered steps, copied verbatim. Use the session's task tool (`TodoWrite`, `TaskCreate`, or `update_plan`). With `TaskCreate`, issue one call per step in a single batch. Without a task tool, send the numbered list in chat. Finish this before searching files, diagnosing or giving advice.
+3. **Execute.** Invoke each named skill as its step starts. Update the list as you go. Append task-specific items and retain skipped steps with `skip: <one-line reason>`.
+
+When no playbook fits, or for large, cross-cutting or unattended work, run the `figure-it-out` skill and say which playbooks you considered.
 
 | Playbook | Use when |
 | --- | --- |
@@ -64,6 +45,14 @@ Match the request to one playbook from the table and read its file at `playbooks
 | `autopilot-stack` | A queue built into one verified stack your human partner lands. |
 | `worktree-cleanup` | Pruning merged or abandoned worktrees and stale simulators. |
 | `opening-a-pr` | Opens the PR at the end of change playbooks. |
+
+## The Rule
+
+**Invoke relevant or requested skills BEFORE doing the work of each step**, including clarifying questions and code exploration. If a skill might apply, load it. Announce "Using [skill] to [purpose]" in your human partner's language. Follow each checklist, adding its items after the playbook steps.
+
+Process skills precede implementation skills. Invoke brainstorming before entering plan mode.
+
+Before a design, debugging, delegation, or verification decision, read `principles/SKILL.md` and the applicable references. In your final reply, name each principle that changed a choice and the choice it changed.
 
 ## Autonomy
 

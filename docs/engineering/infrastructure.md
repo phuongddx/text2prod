@@ -10,7 +10,8 @@ harness:
   Windows/Unix polyglot) runs `hooks/session-start`, which injects
   `skills/zed-mode/SKILL.md` as session context.
 - **Codex** loads `skills/` via `.codex-plugin/plugin.json`
-  (`"hooks": {}`, so there is no session-start injection).
+  and loads `.codex-plugin/hooks.json`. The trusted `SessionStart` command runs
+  `bash "${PLUGIN_ROOT}/hooks/session-start" codex` to inject `zed-mode`.
 
 ## Distribution
 

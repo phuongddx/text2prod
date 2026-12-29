@@ -55,7 +55,7 @@ flowchart TD
   BS --> V
   FI --> V
 </pre>
-        <p>The diagram shows the main routes, not every playbook. The release evals found that on a plain bug report no session produced the <code>bug-fix</code> step list on its own, with or without the plugin. Name the playbook ("use the bug-fix playbook") and you get its steps.</p>
+        <p>Describe the symptom or the behavior you want. A failing test should open <code>bug-fix</code>. To choose a particular workflow, name the playbook in your request.</p>
         <p>A step the agent decides not to run stays in the list as <code>skip: &lt;reason&gt;</code>, so you can see what was left out. The <code>opening-a-pr</code> playbook closes change playbooks such as <code>bug-fix</code>, <code>feature</code>, and <code>refactoring</code>. The read-only <code>investigation</code> playbook opens no PR.</p></section>
       <section><h2>What goes in a prompt</h2>
         <p>A good prompt has up to five parts. Each one fits on a line.</p>
