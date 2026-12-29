@@ -20,6 +20,12 @@ check "always-pause list present" "$BOOTSTRAP" "force-push to shared branches"
 check "autonomy keeps skill approval gates" "$BOOTSTRAP" "Approval gates inside a skill still stop for your human partner"
 check "codex reference notes update_plan opt-in" "$CODEX" "tools.update_plan.enabled = true"
 
+bug_case="$REPO_ROOT/plugin-evals/router-opens-playbook"
+check "bug report permits TaskCreate" "$bug_case/prompt.md" "TaskCreate"
+check "bug report permits TodoWrite" "$bug_case/prompt.md" "TodoWrite"
+check "bug report grades playbook selection" "$bug_case/graders/reads-playbook.md" 'zed-mode/playbooks/bug-fix\.md'
+check "bug report scores debugging in both arms" "$bug_case/graders/skill-fired.md" "arm: both"
+
 names="$(sed -nE 's/^\| `([a-z-]+)` \|.*$/\1/p' "$BOOTSTRAP" | sort -u)"
 name_count="$(printf '%s\n' "$names" | grep -c . || true)"
 if [[ "$name_count" -ge 26 ]]; then
