@@ -58,7 +58,7 @@ codex plugin add text2prod@text2prod</code></pre>
           <tbody>
             <tr><td>Claude Code</td><td><code>hooks/hooks.json</code> runs <code>hooks/session-start</code> on startup, on <code>/clear</code>, and on compaction. The hook injects <code>zed-mode</code> into the session.</td></tr>
             <tr><td>OpenCode</td><td>The plugin injects the bootstrap through the <code>context</code> session hook on every model call.</td></tr>
-            <tr><td>Codex</td><td>Codex has no session-start hook. It finds the skills on its own, and the agent loads <code>zed-mode</code> by its description like any other skill.</td></tr>
+            <tr><td>Codex</td><td>Review the Bash startup hook in <code>/hooks</code>. Once trusted, it loads <code>zed-mode</code> at session start.</td></tr>
           </tbody>
         </table>
 <pre class="mermaid">
@@ -66,17 +66,17 @@ flowchart TD
   S["Session starts"] --> H{"Harness"}
   H -->|Claude Code| C["hooks/session-start runs on startup, /clear, and compaction"]
   H -->|OpenCode| O["Plugin injects the bootstrap through the context hook"]
-  H -->|Codex| X["No session hook: skills are discovered natively"]
+  H -->|Codex| X["Trusted SessionStart hook loads the router"]
   C --> Z["zed-mode is in context"]
   O --> Z
-  X --> D["The agent loads zed-mode by its description"]
+  X --> Z
 </pre></section>
       <section><h2>Check that it loaded</h2>
         <p>Ask a routing question and tell the agent not to start. A working install answers by naming a playbook before it does anything else.</p>
 <pre><code>/text2prod:zed-mode which playbook would you use to fix a flaky test? answer only, don't start.</code></pre>
         <p>A working answer names the <code>bug-fix</code> playbook and the skills its steps call, such as <code>systematic-debugging</code> and <code>test-driven-development</code>. It does not touch any file.</p>
         <div class="callout">
-          <p>If the agent answers without naming a playbook, start a new session, or run <code>/clear</code> on Claude Code, which runs the session-start hook again. On Claude Code also check that the plugin is enabled. On Codex there is no hook, so name the skill in your request.</p>
+          <p>If the agent answers without naming a playbook, start a new session, or run <code>/clear</code> on Claude Code, which runs the session-start hook again. On Claude Code also check that the plugin is enabled. On Codex check hook trust in <code>/hooks</code>. If the hook is disabled, name the skill in your request.</p>
         </div></section>
       </article>
       <nav id="pager" aria-label="Pages"></nav>

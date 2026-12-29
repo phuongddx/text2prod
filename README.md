@@ -43,7 +43,7 @@ request ─▶ zed-mode ─▶ spec.md ─▶ plan.md ─▶ code, test first �
                        (you approve)                                       (you approve)
 ```
 
-1. **Route.** Your request reaches `zed-mode`. It checks for a matching skill before it responds.
+1. **Route.** Your request reaches `zed-mode`. It reads the matching playbook before invoking the skills for its steps.
 2. **Plan the steps.** The playbook copies its steps into the agent's task list. Each step names the skill that owns it.
 3. **Build test first.** Implementation is test driven, with a direct check before any "done".
 4. **Leave a record.** Feature-sized work writes its artifacts in `docs/features/<slug>/`. Smaller bounded changes skip `plan.md` and go straight to test-driven implementation. Production findings can start a new spec.
@@ -57,7 +57,7 @@ The diagram source is [`assets/how-it-works.drawio`](assets/how-it-works.drawio)
 | --- | --- |
 | Claude Code | `hooks/hooks.json` injects it on session start, `/clear`, and compaction. |
 | OpenCode | The plugin injects it through a context hook on each model call. |
-| Codex | Codex discovers the skills natively, and the agent loads `zed-mode` by its description. |
+| Codex | After you trust the plugin’s `SessionStart` hook, Codex loads `zed-mode` on startup, resume, clear, compaction and fork. Native skill discovery also works with the hook disabled. |
 
 </details>
 
@@ -85,7 +85,7 @@ codex plugin marketplace add https://github.com/phuongddx/text2prod.git
 codex plugin add text2prod@text2prod
 ```
 
-You can also open `/plugins`, search for `text2prod`, and select `Install Plugin`.
+You can also open `/plugins`, search for `text2prod`, and select `Install Plugin`. For automatic routing, review the Bash startup hook in `/hooks`, trust it and start a fresh session.
 
 ### Codex App
 
@@ -138,7 +138,7 @@ A new release arrives only when the plugin version changes.
 
 ## When to use it
 
-Name a playbook when its steps matter. Give the agent a goal, the first check to run, and a done condition that can fail.
+Describe the task in your own words. You can also name a playbook to choose it explicitly. Give the agent a goal, the first check to run, and a done condition that can fail.
 
 | Situation | Prompt to copy |
 | --- | --- |

@@ -4,7 +4,7 @@ You install the plugin, run a first feature through it, and learn what to type t
 
 ## What Text2Prod is
 
-Text2Prod is a plugin of skills for coding agents. Each skill is a written procedure the agent follows, such as `brainstorming` for design, `test-driven-development` for code, and `systematic-debugging` for bugs. A bootstrap skill, `zed-mode`, tells the agent to check for a matching skill before it responds. Text2Prod runs in Claude Code, Codex (CLI and App), and OpenCode, and feature work leaves a spec, a plan, and a review in your repository.
+Text2Prod is a plugin of skills for coding agents. Each skill is a written procedure the agent follows, such as `brainstorming` for design, `test-driven-development` for code, and `systematic-debugging` for bugs. A bootstrap skill, `zed-mode`, routes new tasks to a playbook and calls the skills its steps require. Text2Prod runs in Claude Code, Codex (CLI and App), and OpenCode, and feature work leaves a spec, a plan, and a review in your repository.
 
 ## Install the plugin
 
@@ -56,9 +56,9 @@ The bootstrap reaches the agent in a different way on each harness.
 | --- | --- |
 | Claude Code | `hooks/hooks.json` runs `hooks/session-start` on startup, `/clear`, and compaction. The hook injects `skills/zed-mode/SKILL.md` into the session. |
 | OpenCode | The plugin injects the bootstrap through the `context` session hook on every model call. |
-| Codex | Codex has no session-start hook. It discovers the skills natively, and the agent loads `zed-mode` by its description like any other skill. |
+| Codex | After you trust the plugin’s `SessionStart` hook, Codex loads `zed-mode` on startup, resume, clear, compaction and fork. Native skill discovery also works with the hook disabled. |
 
-The bootstrap carries The Rule (invoke a matching skill before any response, clarifying questions included), a pointer to the principles, the playbook table, and the autonomy rules. Your own instructions in `CLAUDE.md`, `AGENTS.md`, or the chat take precedence over the skills.
+The bootstrap tells the agent to read the playbook, list its steps and run the skills in order. Your instructions in `CLAUDE.md`, `AGENTS.md` or chat take precedence.
 
 ### Walk through a feature
 
@@ -104,7 +104,7 @@ This layout applies when `docs/features/` exists at the repository root. Without
 
 The bootstrap matches each request to one of 26 playbooks in `skills/zed-mode/playbooks/`. A playbook is a short list of steps. The agent copies the steps into its task list and runs the skill each step names.
 
-Name the playbook when you want its steps. In the release evals, sessions with the plugin read the playbook file 3 of 3 times, against 0 of 3 without it. Since v0.0.8 the session also knows where the playbook files live, so it can open one it picked on its own: across the ten playbooks added in v0.0.8, sessions opened the right file in 23 of 30 runs, against 0 of 30 without the plugin. Per playbook the rate is noisy, so naming the playbook stays the reliable path. On a plain bug report, no session produced the bug-fix playbook's step list on its own (0 of 3, with or without the plugin), and the cause is unproven. So write "use the bug-fix playbook", not only "fix this".
+Describe the symptom or the behavior you want. For example, “My tests started failing after this refactor. Can you fix it?” should open `bug-fix` and list the steps before diagnosis. Name a playbook explicitly to disambiguate the request. Standalone conceptual questions get a direct answer.
 
 | Playbook | What you type | What happens |
 | --- | --- | --- |
@@ -210,8 +210,8 @@ OpenCode checks unpinned git plugins for updates on its own. Pin a tag, as in `g
 
 | Symptom | Cause and fix |
 | --- | --- |
-| The agent writes code without asking design questions. | On Claude Code, the bootstrap did not load. Start a new session or run `/clear`, which reruns the session-start hook. On Codex there is no hook, so say "use the brainstorming skill". |
-| The agent does not follow a playbook's steps. | Name the playbook, as in "use the bug-fix playbook". Sessions did not open one on their own for a plain bug report. |
+| The agent writes code without asking design questions. | Check that the plugin is enabled. On Claude Code, run `/clear`. On Codex, review the Bash command in `/hooks` and trust the Text2Prod startup hook. Start a new session. |
+| The agent skips the playbook steps. | Ask it to “use the bug-fix playbook” or name the relevant playbook. If startup hooks are disabled, explicitly invoke `zed-mode`. |
 | On Codex, `subagent-driven-development` works inline or reports that it cannot dispatch. | Set `multi_agent = true` under `[features]` in `~/.codex/config.toml`. |
 | On Codex, the step list appears in the replies, not in a plan tool. | `update_plan` exists only when `~/.codex/config.toml` sets `tools.update_plan.enabled = true`. Without it, the list in the reply is the intended fallback. |
 | On Codex, the report says the agent dispatched `worker`, not `zed`. | The roles are absent or you declined the install. Say yes the next time the agent asks, or copy `agents/codex/*.toml` into `.codex/agents/`. |
